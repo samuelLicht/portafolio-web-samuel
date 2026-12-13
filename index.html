@@ -4,275 +4,390 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Samuel Licht | Portafolio</title>
-  <meta name="description" content="Portafolio de Samuel Licht, estudiante de Ingeniería de Sistemas interesado en desarrollo web, backend, inteligencia artificial y análisis de datos." />
-  <meta name="theme-color" content="#080808" />
+  <meta name="description" content="Portafolio de Samuel Licht, estudiante de Ingeniería de Sistemas en la Universidad Santo Tomás (Tunja) enfocado en desarrollo web, backend, inteligencia artificial y análisis de datos." />
+  <meta name="theme-color" content="#0b0606" />
+  <meta property="og:title" content="Samuel Licht | Portafolio" />
+  <meta property="og:description" content="Desarrollo web, backend, datos e inteligencia artificial." />
+  <meta property="og:image" content="assets/img/og-image.jpg" />
+  <meta property="og:type" content="website" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 
   <script>
-    // Define el estado inicial antes de pintar para evitar parpadeos
+    // Estado inicial antes de pintar: evita parpadeos del loader
     (function (d) {
       var r = d.documentElement, seen = false;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       r.classList.add("js");
-      try { seen = sessionStorage.getItem("sl-intro") === "1"; } catch (e) {}
-      if (seen) { r.classList.add("ready"); }
-      else { r.classList.add("intro-on", "scroll-locked"); }
+      try { seen = sessionStorage.getItem("sl-loader") === "1"; } catch (e) {}
+      if (seen || reduce) { r.classList.add("ready"); }
+      else { r.classList.add("loading", "scroll-locked"); }
       setTimeout(function () {
-        if (r.classList.contains("intro-on")) { r.classList.add("ready"); r.classList.remove("scroll-locked", "intro-on"); }
-      }, 5000);
+        if (r.classList.contains("loading")) { r.classList.remove("loading", "scroll-locked"); r.classList.add("ready"); }
+      }, 4500);
     })(document);
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500&display=swap&text=%E6%8C%91%E6%88%A6%E3%81%AA%E3%81%8F%E3%81%97%E3%81%A6%E6%88%90%E9%95%B7%E3%81%AA%E3%81%97%E6%9C%AA%E6%9D%A5%E3%81%AF%E8%87%AA%E5%88%86%E3%81%AE%E6%89%8B%E3%81%A7%E7%AF%89%E3%81%8F" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500&display=swap&text=%E6%8C%91%E6%88%A6%E3%81%AA%E3%81%8F%E3%81%97%E3%81%A6%E6%88%90%E9%95%B7%E3%81%AA%E3%81%97" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/sections.css" />
-  <link rel="preload" as="image" href="assets/img/logo-sl.webp" type="image/webp" />
-  <link rel="preload" as="image" href="assets/img/perfil-hero.webp" type="image/webp" />
+  <link rel="preload" as="image" href="assets/img/samuel-hero.webp" type="image/webp" />
 </head>
 <body>
   <a href="#contenido" class="skip-link">Saltar al contenido</a>
 
-  <!-- Intro SL: monograma dorado + frases en japonés que suben -->
-  <div class="intro" id="intro" aria-hidden="true">
-    <div class="intro-glow"></div>
-    <div class="intro-frame"><i class="ln t"></i><i class="ln b"></i><i class="ln l"></i><i class="ln r"></i></div>
-    <div class="intro-dust"><i style="--x:8%;--y:18%;--d:0.1s;--s:3px"></i><i style="--x:16%;--y:72%;--d:0.5s;--s:2px"></i><i style="--x:24%;--y:38%;--d:0.9s;--s:2px"></i><i style="--x:31%;--y:86%;--d:0.3s;--s:3px"></i><i style="--x:39%;--y:12%;--d:0.7s;--s:2px"></i><i style="--x:47%;--y:64%;--d:1.1s;--s:2px"></i><i style="--x:55%;--y:24%;--d:0.2s;--s:3px"></i><i style="--x:62%;--y:80%;--d:0.8s;--s:2px"></i><i style="--x:70%;--y:14%;--d:0.4s;--s:2px"></i><i style="--x:77%;--y:56%;--d:1.0s;--s:3px"></i><i style="--x:84%;--y:30%;--d:0.6s;--s:2px"></i><i style="--x:91%;--y:76%;--d:0.2s;--s:2px"></i><i style="--x:94%;--y:12%;--d:0.9s;--s:3px"></i><i style="--x:4%;--y:52%;--d:0.7s;--s:2px"></i><i style="--x:66%;--y:46%;--d:1.2s;--s:2px"></i><i style="--x:20%;--y:8%;--d:1.0s;--s:2px"></i></div>
-    <p class="intro-vert left" lang="ja"><span style="--i:0">挑</span><span style="--i:1">戦</span><span style="--i:2">な</span><span style="--i:3">く</span><span style="--i:4">し</span><span style="--i:5">て</span><span style="--i:6">成</span><span style="--i:7">長</span><span style="--i:8">な</span><span style="--i:9">し</span></p>
-    <p class="intro-vert right" lang="ja"><span style="--i:0">未</span><span style="--i:1">来</span><span style="--i:2">は</span><span style="--i:3">自</span><span style="--i:4">分</span><span style="--i:5">の</span><span style="--i:6">手</span><span style="--i:7">で</span><span style="--i:8">築</span><span style="--i:9">く</span></p>
-    <div class="intro-logo">
-      <img src="assets/img/logo-sl.webp" width="900" height="738" alt="" />
+  <!-- Loader: telón vino con monograma y contador -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-panel"></div>
+    <div class="loader-panel"></div>
+    <div class="loader-panel"></div>
+    <div class="loader-core">
+      <span class="loader-mono">SL</span>
+      <span class="loader-count"><b data-loader-count>000</b>%</span>
     </div>
-    <p class="intro-cap"><span>Sin desafío, no hay crecimiento</span><b></b><span>El futuro lo construyo con mis propias manos</span></p>
+    <p class="loader-cap">Cargando portafolio</p>
   </div>
 
-  <!-- Frases en japonés: decoración lateral en pantallas anchas -->
-  <div class="side-jp left" aria-hidden="true" lang="ja"><p><span style="--i:0">挑</span><span style="--i:1">戦</span><span style="--i:2">な</span><span style="--i:3">く</span><span style="--i:4">し</span><span style="--i:5">て</span><span style="--i:6">成</span><span style="--i:7">長</span><span style="--i:8">な</span><span style="--i:9">し</span></p></div>
-  <div class="side-jp right" aria-hidden="true" lang="ja"><p><span style="--i:0">未</span><span style="--i:1">来</span><span style="--i:2">は</span><span style="--i:3">自</span><span style="--i:4">分</span><span style="--i:5">の</span><span style="--i:6">手</span><span style="--i:7">で</span><span style="--i:8">築</span><span style="--i:9">く</span></p></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
 
   <header class="nav">
     <div class="scroll-progress" aria-hidden="true"></div>
     <a href="#inicio" class="nav-brand" aria-label="Samuel Licht, ir al inicio">
       <span class="mono" aria-hidden="true">SL</span>
-      <span>Samuel Licht</span>
+      <span class="nav-brand-name">Samuel Licht</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
-      <span></span><span></span><span></span>
+      <span></span><span></span>
     </button>
     <nav aria-label="Principal">
       <ul class="nav-links" id="menu">
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#sobre-mi">Sobre mí</a></li>
-        <li><a href="#aprendizaje">Aprendizaje</a></li>
-        <li><a href="#certificaciones">Certificaciones</a></li>
-        <li><a href="#tecnologias">Tecnologías</a></li>
-        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#que-hago"><i>01</i>Qué hago</a></li>
+        <li><a href="#proceso"><i>02</i>Proceso</a></li>
+        <li><a href="#proyectos"><i>03</i>Proyectos</a></li>
+        <li><a href="#sobre-mi"><i>04</i>Sobre mí</a></li>
+        <li><a href="#certificaciones"><i>05</i>Certificaciones</a></li>
+        <li><a href="#stack"><i>06</i>Stack</a></li>
+        <li><a href="#contacto"><i>07</i>Contacto</a></li>
+        <li class="nav-indicator" aria-hidden="true"></li>
       </ul>
     </nav>
   </header>
 
   <main id="contenido">
-    <svg class="vein" viewBox="0 0 1000 4000" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="vein-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
-          <stop offset="0" stop-color="#8a7547" /><stop offset="0.5" stop-color="#f1d9a0" /><stop offset="1" stop-color="#c9a86a" />
-        </linearGradient>
-      </defs>
-      <path pathLength="1" d="M500 0C470 300 620 500 540 800S330 1200 460 1500S700 1900 560 2300S380 2700 520 3100S640 3600 500 4000" />
-      <path pathLength="1" d="M540 800C640 860 760 840 840 940S900 1100 960 1160" />
-      <path pathLength="1" d="M460 1500C360 1560 250 1540 170 1640S90 1800 40 1860" />
-      <path pathLength="1" d="M560 2300C680 2340 800 2330 880 2430S930 2560 970 2620" />
-      <path pathLength="1" d="M520 3100C420 3150 300 3140 220 3250S140 3400 90 3440" />
-    </svg>
 
-    <section id="inicio" class="hero">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow" data-in style="--d:0">Portafolio personal</p>
-          <h1>
-            <span class="line" data-in style="--d:1">Samuel</span>
-            <span class="line accent" data-in style="--d:2">Licht</span>
-          </h1>
-          <p class="hero-role" data-in style="--d:3">Estudiante de Ingeniería de Sistemas</p>
-          <p class="hero-lead" data-in style="--d:4">
+    <!-- ================= HERO ================= -->
+    <section id="inicio" class="hero" data-hero>
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="hero-top" data-reveal="fade" style="--d:0">
+        <span>Samuel Licht — Portafolio</span>
+        <i class="hero-top-line"></i>
+        <span class="status"><b class="status-dot"></b>Abierto a prácticas</span>
+      </div>
+
+      <h1 class="hero-title" aria-label="Portafolio de Samuel Licht">
+        <span class="hero-word" aria-hidden="true" data-hero-word>PORTAFOLIO</span>
+      </h1>
+
+      <div class="hero-stage">
+        <div class="hero-left" data-speed="-0.06">
+          <p class="hero-tags" data-reveal="up" style="--d:2">Software <em>/</em> Web <em>/</em> Datos</p>
+          <ul class="hero-sublist" data-reveal="up" style="--d:3">
+            <li>Desarrollo web</li>
+            <li>Backend &amp; APIs</li>
+            <li>Inteligencia artificial</li>
+          </ul>
+          <span class="hero-rule" data-reveal="line" style="--d:4"></span>
+          <blockquote class="hero-quote" data-reveal="up" style="--d:5">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p>Sin desafío no hay crecimiento. El futuro lo construyo con mis propias manos.</p>
+            <span class="hero-jp" lang="ja" aria-hidden="true">挑戦なくして成長なし</span>
+          </blockquote>
+        </div>
+
+        <div class="hero-visual" data-speed="0.04">
+          <div class="hero-photo" data-reveal="photo" style="--d:2">
+            <img src="assets/img/samuel-hero.webp" width="1100" height="1100" alt="Retrato de Samuel Licht con gafas redondas y cuello alto negro" fetchpriority="high" />
+          </div>
+          <div class="hero-badge" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <defs><path id="badge-circle" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" /></defs>
+              <text><textPath href="#badge-circle">CÓDIGO · DATOS · IA · BACKEND · WEB · </textPath></text>
+            </svg>
+            <span class="badge-star">✦</span>
+          </div>
+        </div>
+
+        <div class="hero-right" data-speed="-0.04">
+          <h2 class="hero-name" data-reveal="up" style="--d:3"><span>Samuel</span><span>Licht</span></h2>
+          <p class="hero-role" data-reveal="up" style="--d:4">Estudiante de Ingeniería de Sistemas</p>
+          <p class="hero-lead" data-reveal="up" style="--d:5">
             Me interesa el desarrollo web, el backend, la inteligencia artificial
             y el análisis de datos, y crear soluciones digitales que funcionen de verdad.
           </p>
-          <div class="hero-actions" data-in style="--d:5">
-            <a href="#contacto" class="btn btn-primary">
-              Contáctame
-              <svg class="down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-            </a>
-            <a href="assets/docs/Samuel_Rodolfo_Diaz_Licht_CV.pdf" download class="btn btn-ghost">Descargar CV</a>
-            <a href="https://github.com/samuelLicht" target="_blank" rel="noopener" class="link-quiet">GitHub ↗</a>
-          </div>
-        </div>
-
-        <div class="hero-visual" data-in style="--d:3">
-          <div class="hero-frame">
-            <div class="hero-photo">
-              <img src="assets/img/perfil-hero.webp" width="720" height="960" alt="Retrato de Samuel Licht" fetchpriority="high" />
-            </div>
-            <aside class="hero-learning" aria-labelledby="learning-title">
-              <h2 id="learning-title">Actualmente aprendiendo</h2>
-              <ul>
-                <li>Node.js &amp; MongoDB</li>
-                <li>Spring Security &amp; JWT</li>
-                <li>WebSockets &amp; tiempo real</li>
-                <li>Arquitecturas RAG con IA</li>
-                <li>Flutter &amp; Dart</li>
-              </ul>
-            </aside>
+          <dl class="hero-stats" data-reveal="up" style="--d:6">
+            <div><dt><b data-count="2">0</b></dt><dd>Certificaciones AWS</dd></div>
+            <div><dt><b data-count="4">0</b></dt><dd>Áreas de estudio</dd></div>
+            <div><dt><b data-count="18">0</b></dt><dd>Herramientas en mi stack</dd></div>
+          </dl>
+          <div class="hero-actions" data-reveal="up" style="--d:7">
+            <a href="#contacto" class="btn btn-primary" data-magnetic>Contáctame <span aria-hidden="true">→</span></a>
+            <a href="assets/docs/Samuel_Rodolfo_Diaz_Licht_CV.pdf" download class="btn btn-ghost" data-magnetic>Descargar CV</a>
           </div>
         </div>
       </div>
 
-      <a href="#sobre-mi" class="scroll-cue" aria-label="Bajar a la siguiente sección">Scroll</a>
+      <a href="#que-hago" class="scroll-cue" aria-label="Bajar a la siguiente sección"><span>Scroll</span><i></i></a>
     </section>
 
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Java</span><b>✦</b><span>Spring Boot</span><b>✦</b><span>JavaScript</span><b>✦</b><span>Python</span><b>✦</b><span>Node.js</span><b>✦</b><span>MongoDB</span><b>✦</b><span>PostgreSQL</span><b>✦</b><span>RAG</span><b>✦</b>
+        <span>Java</span><b>✦</b><span>Spring Boot</span><b>✦</b><span>JavaScript</span><b>✦</b><span>Python</span><b>✦</b><span>Node.js</span><b>✦</b><span>MongoDB</span><b>✦</b><span>PostgreSQL</span><b>✦</b><span>RAG</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- ================= QUÉ HAGO ================= -->
+    <section id="que-hago" class="section">
+      <div class="wrap panel">
+        <header class="section-head">
+          <span class="section-num" aria-hidden="true">01</span>
+          <h2 data-split>Qué hago</h2>
+          <p data-reveal="up">Las áreas en las que estoy creciendo como desarrollador y estudiante de Ingeniería de Sistemas.</p>
+        </header>
+        <div class="services" data-stagger>
+          <article class="service" data-tilt data-spot>
+            <svg class="service-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="3"/><path d="M5 17h38M11 13h2M16 13h2M19 26l-5 4 5 4M29 26l5 4-5 4M26 24l-4 12"/></svg>
+            <h3>Desarrollo web</h3>
+            <p>Interfaces modernas con HTML, CSS y JavaScript, enfocadas en diseño responsive y buena experiencia de usuario.</p>
+            <span class="service-tag">HTML · CSS · JS</span>
+          </article>
+          <article class="service" data-tilt data-spot>
+            <svg class="service-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="10" rx="2"/><rect x="8" y="19" width="32" height="10" rx="2"/><rect x="8" y="32" width="32" height="10" rx="2"/><path d="M14 11h2M14 24h2M14 37h2M30 11h4M30 24h4M30 37h4"/></svg>
+            <h3>Backend</h3>
+            <p>APIs REST con Java y Spring Boot, y Node.js con Express. Autenticación JWT, Spring Security y bases de datos.</p>
+            <span class="service-tag">Java · Spring · Node</span>
+          </article>
+          <article class="service" data-tilt data-spot>
+            <svg class="service-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42h36M10 36V24M18 36V14M26 36V20M34 36V8"/><circle cx="10" cy="20" r="2"/><circle cx="18" cy="10" r="2"/><circle cx="26" cy="16" r="2"/><circle cx="34" cy="5" r="2"/></svg>
+            <h3>Análisis de datos</h3>
+            <p>Python para procesar información, generar reportes, visualizar datos y automatizar tareas.</p>
+            <span class="service-tag">Python · Pandas</span>
+          </article>
+          <article class="service" data-tilt data-spot>
+            <svg class="service-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="7"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8M10 10l6 6M32 32l6 6M38 10l-6 6M16 32l-6 6"/></svg>
+            <h3>Inteligencia artificial</h3>
+            <p>Chatbots con arquitectura RAG, embeddings semánticos, indexado vectorial con FAISS y modelos de lenguaje.</p>
+            <span class="service-tag">RAG · FAISS</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESO ================= -->
+    <section id="proceso" class="section">
+      <div class="wrap panel process-panel">
+        <header class="section-head">
+          <span class="section-num" aria-hidden="true">02</span>
+          <h2 data-split>Mi proceso</h2>
+          <p data-reveal="up">Cómo llevo una idea desde el problema hasta algo desplegado y funcionando.</p>
+        </header>
+        <ol class="process" data-process>
+          <li class="process-line" aria-hidden="true"><i></i></li>
+          <li class="step" data-reveal="left">
+            <span class="step-num">01</span>
+            <div><h3>Entender</h3><p>Qué problema hay que resolver, para quién y con qué requisitos.</p></div>
+          </li>
+          <li class="step" data-reveal="left">
+            <span class="step-num">02</span>
+            <div><h3>Diseñar</h3><p>Modelo los datos, defino la arquitectura y la interfaz antes de escribir código.</p></div>
+          </li>
+          <li class="step" data-reveal="left">
+            <span class="step-num">03</span>
+            <div><h3>Construir</h3><p>Desarrollo por partes con Git, avanzando en entregas pequeñas.</p></div>
+          </li>
+          <li class="step" data-reveal="left">
+            <span class="step-num">04</span>
+            <div><h3>Probar</h3><p>Reviso endpoints con Postman, corrijo errores y ajusto la experiencia.</p></div>
+          </li>
+          <li class="step" data-reveal="left">
+            <span class="step-num">05</span>
+            <div><h3>Desplegar</h3><p>Publico en Vercel o GitHub Pages y sigo iterando.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= PROYECTOS ================= -->
+    <section id="proyectos" class="section">
+      <div class="wrap panel soon-panel" data-spot>
+        <header class="section-head">
+          <span class="section-num" aria-hidden="true">03</span>
+          <h2 data-split>Proyectos</h2>
+          <p data-reveal="up">Estoy preparando esta sección. Muy pronto vas a encontrar aquí mis trabajos destacados.</p>
+        </header>
+        <div class="soon">
+          <div class="cube-scene" aria-hidden="true">
+            <div class="cube" data-cube>
+              <span class="face f1">PRONTO</span>
+              <span class="face f2">&lt;/&gt;</span>
+              <span class="face f3">SL</span>
+              <span class="face f4">✦</span>
+              <span class="face f5"></span>
+              <span class="face f6"></span>
+            </div>
+          </div>
+          <div class="soon-copy">
+            <p class="soon-word" data-reveal="clip"><span>Próximamente</span></p>
+            <ul class="soon-cards" data-stagger>
+              <li><span>Proyecto 01</span><b>En construcción</b></li>
+              <li><span>Proyecto 02</span><b>En construcción</b></li>
+              <li><span>Proyecto 03</span><b>En construcción</b></li>
+            </ul>
+            <a href="https://github.com/samuelLicht" target="_blank" rel="noopener" class="link-arrow" data-reveal="up">Mientras tanto, mira mi GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SOBRE MÍ ================= -->
     <section id="sobre-mi" class="section">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <span class="kicker">01 · Quién soy</span>
-          <h2>Sobre mí</h2>
+      <div class="wrap panel about">
+        <header class="section-head">
+          <span class="section-num" aria-hidden="true">04</span>
+          <h2 data-split>Sobre mí</h2>
         </header>
-        <div class="about-grid reveal">
-          <p class="about-statement" data-scrub-words>
-            Me gusta crear <em>proyectos funcionales</em>, mejorar interfaces,
-            aprender nuevas tecnologías y construir aplicaciones que puedan resolver problemas reales.
-          </p>
-          <p class="about-body">
-            Este portafolio es el espacio donde voy documentando mi progreso como desarrollador,
-            desde proyectos frontend hasta APIs REST, sistemas fullstack e inteligencia artificial.
-          </p>
+        <div class="about-grid">
+          <figure class="about-photo" data-reveal="photo" data-tilt>
+            <img src="assets/img/samuel-sobre-mi.webp" width="640" height="640" loading="lazy" alt="Samuel Licht" />
+            <figcaption>Tunja, Colombia</figcaption>
+          </figure>
+          <div class="about-copy">
+            <p class="about-statement" data-scrub-words>
+              Me gusta crear <em>proyectos funcionales</em>, mejorar interfaces,
+              aprender nuevas tecnologías y construir aplicaciones que resuelvan problemas reales.
+            </p>
+            <p class="about-body" data-reveal="up">
+              Este portafolio es el espacio donde voy documentando mi progreso como desarrollador,
+              desde proyectos frontend hasta APIs REST, sistemas fullstack e inteligencia artificial.
+            </p>
+            <ul class="about-points" data-stagger>
+              <li>Proyectos funcionales</li>
+              <li>Interfaces cuidadas</li>
+              <li>Aprendizaje constante</li>
+              <li>Problemas reales</li>
+            </ul>
+            <dl class="about-facts" data-stagger>
+              <div><dt>Formación</dt><dd>Ingeniería de Sistemas · Universidad Santo Tomás</dd></div>
+              <div><dt>Aprendiendo ahora</dt><dd>Node.js, Spring Security, WebSockets, RAG y Flutter</dd></div>
+              <div><dt>Idiomas</dt><dd>Español nativo · Inglés técnico</dd></div>
+            </dl>
+          </div>
         </div>
-        <dl class="about-facts stagger">
-          <div><dt>Formación</dt><dd>Ingeniería de Sistemas</dd></div>
-          <div><dt>Intereses</dt><dd>Web, backend, IA y análisis de datos</dd></div>
-          <div><dt>Aprendiendo ahora</dt><dd>Node.js, Spring Security, RAG y Flutter</dd></div>
-        </dl>
       </div>
     </section>
 
-    <section id="aprendizaje" class="section">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <span class="kicker">02 · En progreso</span>
-          <h2>Ruta de aprendizaje</h2>
-          <p>Las áreas en las que estoy fortaleciendo mis conocimientos como desarrollador y estudiante de Ingeniería de Sistemas.</p>
-        </header>
-        <ol class="learn-list stagger">
-          <li class="learn-row">
-            <span class="num">01</span>
-            <h3>Desarrollo Web</h3>
-            <p>Construcción de interfaces modernas usando HTML, CSS y JavaScript, enfocadas en diseño responsive y buena experiencia de usuario.</p>
-          </li>
-          <li class="learn-row">
-            <span class="num">02</span>
-            <h3>Backend</h3>
-            <p>Desarrollo de APIs REST con Java y Spring Boot, y Node.js con Express. Autenticación JWT, Spring Security y bases de datos relacionales y no relacionales.</p>
-          </li>
-          <li class="learn-row">
-            <span class="num">03</span>
-            <h3>Análisis de Datos</h3>
-            <p>Uso de Python para procesar información, generar reportes, visualizar datos y automatizar tareas.</p>
-          </li>
-          <li class="learn-row">
-            <span class="num">04</span>
-            <h3>Inteligencia Artificial</h3>
-            <p>Desarrollo de chatbots con arquitectura RAG, embeddings semánticos, indexado vectorial con FAISS y modelos de lenguaje.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
+    <!-- ================= CERTIFICACIONES ================= -->
     <section id="certificaciones" class="section">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <span class="kicker">03 · Respaldo</span>
-          <h2>Certificaciones</h2>
-          <p>Cursos y certificaciones completados que complementan mi formación como desarrollador e ingeniero de sistemas.</p>
+      <div class="wrap panel">
+        <header class="section-head">
+          <span class="section-num" aria-hidden="true">05</span>
+          <h2 data-split>Certificaciones</h2>
+          <p data-reveal="up">Cursos completados que complementan mi formación.</p>
         </header>
-        <ol class="timeline stagger" data-scrub>
-          <li class="cert">
-            <time class="cert-date" datetime="2026-06">Junio 2026</time>
-            <div class="cert-body">
-              <span class="cert-provider">AWS</span>
-              <h3>Fundamentals of Analytics on AWS – Part 1</h3>
-              <p class="cert-issuer">Amazon Web Services · AWS Training &amp; Certification</p>
-              <p>Las 5 V de los macrodatos y los servicios de AWS que las resuelven: S3, Redshift, Lake Formation, Glue, Kinesis, SageMaker, Athena y más.</p>
-              <a href="assets/docs/Aspectos_basico_del_analisis_en_AWS_Parte_1.pdf" target="_blank" rel="noopener" class="link-quiet">Ver certificado ↗</a>
-            </div>
+        <ol class="certs" data-stagger>
+          <li class="cert" data-tilt data-spot>
+            <span class="cert-provider">AWS</span>
+            <time datetime="2026-06">Junio 2026</time>
+            <h3>Fundamentals of Analytics on AWS – Part 1</h3>
+            <p class="cert-issuer">Amazon Web Services · AWS Training &amp; Certification</p>
+            <p>Las 5 V de los macrodatos y los servicios de AWS que las resuelven: S3, Redshift, Lake Formation, Glue, Kinesis, SageMaker, Athena y más.</p>
+            <a href="assets/docs/Aspectos_basico_del_analisis_en_AWS_Parte_1.pdf" target="_blank" rel="noopener" class="link-arrow">Ver certificado <span aria-hidden="true">↗</span></a>
           </li>
-          <li class="cert">
-            <time class="cert-date" datetime="2026-05">Mayo 2026</time>
-            <div class="cert-body">
-              <span class="cert-provider">AWS</span>
-              <h3>AWS Cloud Practitioner Essentials</h3>
-              <p class="cert-issuer">Amazon Web Services · AWS Training &amp; Certification</p>
-              <p>Fundamentos de la nube AWS: servicios core, seguridad, arquitectura, precios y soporte. Base para la certificación oficial AWS Cloud Practitioner.</p>
-              <a href="assets/docs/AWS_Cloud_Practitioner_Essentials_ESP_LATAM.pdf" target="_blank" rel="noopener" class="link-quiet">Ver certificado ↗</a>
-            </div>
+          <li class="cert" data-tilt data-spot>
+            <span class="cert-provider">AWS</span>
+            <time datetime="2026-05">Mayo 2026</time>
+            <h3>AWS Cloud Practitioner Essentials</h3>
+            <p class="cert-issuer">Amazon Web Services · AWS Training &amp; Certification</p>
+            <p>Fundamentos de la nube AWS: servicios core, seguridad, arquitectura, precios y soporte. Base para la certificación oficial AWS Cloud Practitioner.</p>
+            <a href="assets/docs/AWS_Cloud_Practitioner_Essentials_ESP_LATAM.pdf" target="_blank" rel="noopener" class="link-arrow">Ver certificado <span aria-hidden="true">↗</span></a>
           </li>
         </ol>
       </div>
     </section>
 
-    <section id="tecnologias" class="section">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <span class="kicker">04 · Stack</span>
-          <h2>Tecnologías</h2>
+    <!-- ================= STACK ================= -->
+    <section id="stack" class="section">
+      <div class="wrap panel">
+        <header class="section-head">
+          <span class="section-num" aria-hidden="true">06</span>
+          <h2 data-split>Herramientas</h2>
+          <p data-reveal="up">Lenguajes, frameworks y herramientas con las que trabajo.</p>
         </header>
-        <div class="tech-grid stagger">
-          <div class="tech-group">
-            <h3>Frontend</h3>
-            <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <div class="stack" data-stack>
+          <div class="stack-filters" role="tablist" aria-label="Filtrar tecnologías">
+            <button type="button" role="tab" aria-selected="true" data-filter="all">Todo</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="front">Frontend</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="back">Backend</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="db">Bases de datos</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="tools">Herramientas</button>
           </div>
-          <div class="tech-group">
-            <h3>Backend</h3>
-            <ul><li>Java</li><li>Spring Boot</li><li>Node.js</li><li>Express</li><li>JWT</li><li>Socket.io</li></ul>
-          </div>
-          <div class="tech-group">
-            <h3>Bases de datos</h3>
-            <ul><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li></ul>
-          </div>
-          <div class="tech-group">
-            <h3>Herramientas &amp; Lenguajes</h3>
-            <ul><li>Python</li><li>Git</li><li>GitHub</li></ul>
-          </div>
+          <ul class="tools" data-stagger>
+            <li data-cat="front" data-tilt><i class="devicon-html5-plain"></i><span>HTML</span></li>
+            <li data-cat="front" data-tilt><i class="devicon-css3-plain"></i><span>CSS</span></li>
+            <li data-cat="front" data-tilt><i class="devicon-javascript-plain"></i><span>JavaScript</span></li>
+            <li data-cat="back" data-tilt><i class="devicon-java-plain"></i><span>Java</span></li>
+            <li data-cat="back" data-tilt><i class="devicon-spring-original"></i><span>Spring Boot</span></li>
+            <li data-cat="back" data-tilt><i class="devicon-nodejs-plain"></i><span>Node.js</span></li>
+            <li data-cat="back" data-tilt><i class="devicon-express-original"></i><span>Express</span></li>
+            <li data-cat="back" data-tilt><i class="tool-glyph">JWT</i><span>JWT</span></li>
+            <li data-cat="back" data-tilt><i class="devicon-socketio-original"></i><span>Socket.io</span></li>
+            <li data-cat="back" data-tilt><i class="devicon-python-plain"></i><span>Python</span></li>
+            <li data-cat="db" data-tilt><i class="devicon-mysql-plain"></i><span>MySQL</span></li>
+            <li data-cat="db" data-tilt><i class="devicon-postgresql-plain"></i><span>PostgreSQL</span></li>
+            <li data-cat="db" data-tilt><i class="devicon-mongodb-plain"></i><span>MongoDB</span></li>
+            <li data-cat="tools" data-tilt><i class="devicon-git-plain"></i><span>Git</span></li>
+            <li data-cat="tools" data-tilt><i class="devicon-github-original"></i><span>GitHub</span></li>
+            <li data-cat="tools" data-tilt><i class="devicon-postman-plain"></i><span>Postman</span></li>
+            <li data-cat="tools" data-tilt><i class="devicon-vscode-plain"></i><span>VS Code</span></li>
+            <li data-cat="tools" data-tilt><i class="devicon-intellij-plain"></i><span>IntelliJ</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
+    <!-- ================= CONTACTO ================= -->
     <section id="contacto" class="section contact">
-      <div class="wrap contact-grid">
-        <div class="contact-copy reveal">
-          <span class="kicker">05 · Hablemos</span>
-          <h2>Construyamos <em>algo</em> juntos.</h2>
-          <p>Puedes ver mis proyectos y avances directamente en mi perfil de GitHub.</p>
-          <div class="hero-actions">
-            <a href="https://github.com/samuelLicht" target="_blank" rel="noopener" class="btn btn-primary">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-              Ir a GitHub
+      <div class="wrap panel contact-panel">
+        <div class="contact-copy">
+          <span class="section-num" aria-hidden="true">07</span>
+          <h2 data-split>Construyamos algo juntos</h2>
+          <p data-reveal="up">¿Tienes una idea, una práctica o un proyecto en mente? Puedes ver mis avances en GitHub o descargar mi hoja de vida.</p>
+          <div class="hero-actions" data-reveal="up">
+            <a href="https://github.com/samuelLicht" target="_blank" rel="noopener" class="btn btn-primary" data-magnetic>
+              <i class="devicon-github-original" aria-hidden="true"></i> Ir a GitHub
             </a>
-            <a href="assets/docs/Samuel_Rodolfo_Diaz_Licht_CV.pdf" download class="btn btn-ghost">Descargar CV</a>
+            <a href="assets/docs/Samuel_Rodolfo_Diaz_Licht_CV.pdf" download class="btn btn-ghost" data-magnetic>Descargar CV</a>
           </div>
         </div>
-        <ul class="contact-list stagger">
-          <li>
-            <a href="https://github.com/samuelLicht" target="_blank" rel="noopener">
-              <span class="label">GitHub</span>
-              <span class="value">samuelLicht</span>
-              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </li>
-          <!-- Para añadir correo o LinkedIn, duplica el <li> de arriba con el mismo formato:
-               <a href="mailto:TU_CORREO"> <span class="label">Correo</span> <span class="value">TU_CORREO</span> (flecha) </a> -->
-        </ul>
+
+        <div class="contact-qr" data-reveal="scale">
+          <p class="qr-title">Escanea y conecta</p>
+          <div class="qr-box" data-qr="https://github.com/samuelLicht" aria-hidden="true"></div>
+          <p class="qr-label">GitHub · samuelLicht</p>
+        </div>
+
+        <div class="contact-sign" data-reveal="up">
+          <p class="sign-lines"><span>Aprendiendo.</span><span>Construyendo.</span><span>Creando.</span></p>
+          <p class="signature" aria-hidden="true">Samuel Licht</p>
+        </div>
       </div>
     </section>
 
@@ -284,22 +399,11 @@
         <span class="mono" aria-hidden="true">SL</span>
         <span>Samuel Licht</span>
       </a>
-      <nav aria-label="Pie de página">
-        <ul class="footer-links">
-          <li><a href="#sobre-mi">Sobre mí</a></li>
-            <li><a href="#certificaciones">Certificaciones</a></li>
-          <li><a href="https://github.com/samuelLicht" target="_blank" rel="noopener">GitHub</a></li>
-        </ul>
-      </nav>
-      <p class="footer-copy">© 2026 Samuel Licht. Todos los derechos reservados.</p>
+      <p class="footer-copy">© 2026 Samuel Licht · Tunja, Colombia</p>
+      <a href="#inicio" class="to-top-link">Volver arriba ↑</a>
     </div>
   </footer>
-
-  <button class="to-top" type="button" aria-label="Volver al inicio">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-  </button>
 
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
- 
