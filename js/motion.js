@@ -295,44 +295,54 @@ export function initNav() {
 export function initPointer() {
   if (!finePointer || reduceMotion) return;
 
-  // Cursor
+  // Cursor: el punto sigue al mouse sin retraso y el anillo lo alcanza rápido
   const cursor = document.querySelector(".cursor");
   const dot = cursor.querySelector(".cursor-dot");
   const ring = cursor.querySelector(".cursor-ring");
   root.classList.add("has-cursor");
-  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my, last = performance.now();
   window.addEventListener("pointermove", (e) => {
     mx = e.clientX; my = e.clientY;
     cursor.style.opacity = "1";
     dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
   }, { passive: true });
-  const loop = () => {
-    rx += (mx - rx) * 0.18;
-    ry += (my - ry) * 0.18;
-    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+  const loop = (now) => {
+    const k = 1 - Math.pow(1 - 0.45, (now - last) / 16.7);
+    last = now;
+    rx += (mx - rx) * k;
+    ry += (my - ry) * k;
+    ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
     requestAnimationFrame(loop);
   };
-  loop();
+  requestAnimationFrame(loop);
   document.addEventListener("pointerover", (e) => {
     cursor.classList.toggle("is-hover", !!e.target.closest("a, button, [data-tilt]"));
   });
   window.addEventListener("pointerdown", () => cursor.classList.add("is-down"));
   window.addEventListener("pointerup", () => cursor.classList.remove("is-down"));
   document.addEventListener("pointerleave", () => cursor.style.opacity = "0");
-  document.addEventListener("pointerenter", () => cursor.style.opacity = "1");
 
-  // Inclinación 3D
+  // Inclinación 3D: medidas guardadas al entrar y un solo cálculo por cuadro
+  const tiltResets = [];
+  window.addEventListener("scroll", () => tiltResets.forEach((fn) => fn()), { passive: true });
   document.querySelectorAll("[data-tilt]").forEach((el) => {
     const max = el.matches(".tools li") ? 14 : 8;
-    el.addEventListener("pointermove", (e) => {
-      const r = el.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      el.classList.add("is-tilting");
+    let rect = null, px = 0, py = 0, queued = false;
+    tiltResets.push(() => { rect = null; });
+    const apply = () => {
+      queued = false;
       el.style.setProperty("--ry", `${(px * max).toFixed(2)}deg`);
       el.style.setProperty("--rx", `${(-py * max).toFixed(2)}deg`);
+    };
+    el.addEventListener("pointerenter", () => { rect = el.getBoundingClientRect(); el.classList.add("is-tilting"); });
+    el.addEventListener("pointermove", (e) => {
+      if (!rect) rect = el.getBoundingClientRect();
+      px = (e.clientX - rect.left) / rect.width - 0.5;
+      py = (e.clientY - rect.top) / rect.height - 0.5;
+      if (!queued) { queued = true; requestAnimationFrame(apply); }
     });
     el.addEventListener("pointerleave", () => {
+      rect = null;
       el.classList.remove("is-tilting");
       el.style.setProperty("--rx", "0deg");
       el.style.setProperty("--ry", "0deg");

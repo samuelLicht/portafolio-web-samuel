@@ -230,7 +230,7 @@
   height: 100%;
   object-fit: cover;
   transform: translate3d(var(--mx-p, 0), var(--my-p, 0), 0) scale(calc(1.02 + var(--p) * 0.08));
-  transition: transform 0.6s var(--ease-out);
+  transition: transform 0.18s ease-out;
 }
 
 .hero-badge {
@@ -1143,6 +1143,8 @@
   transition: transform 0.5s var(--ease-out), opacity 0.4s var(--ease), filter 0.4s var(--ease) !important;
 }
 
-.js [data-tilt].is-tilting {
-  transition: transform 0.08s linear !important;
+.js [data-tilt].is-tilting,
+.js .is-settled > [data-tilt].is-tilting,
+.js .is-settled[data-tilt].is-tilting {
+  transition: transform 0.05s linear, opacity 0.4s var(--ease), filter 0.4s var(--ease) !important;
 }

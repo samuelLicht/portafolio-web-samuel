@@ -111,6 +111,7 @@
   left: 0;
   border-radius: 50%;
   translate: -50% -50%;
+  will-change: transform;
 }
 
 .cursor-dot {
@@ -347,7 +348,7 @@
   letter-spacing: 0.01em;
   overflow: hidden;
   isolation: isolate;
-  transition: color var(--t-base) var(--ease), border-color var(--t-base) var(--ease), translate 0.25s var(--ease-out);
+  transition: color var(--t-base) var(--ease), border-color var(--t-base) var(--ease), translate 0.15s var(--ease-out);
 }
 
 .btn::before {
@@ -574,7 +575,7 @@
 }
 
 [data-tilt].is-tilting {
-  transition: transform 0.08s linear;
+  transition: transform 0.05s linear;
 }
 
 /* ---------- Footer ---------- */

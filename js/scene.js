@@ -141,8 +141,8 @@ export function initScene({ reduceMotion = false } = {}) {
   const render = () => {
     const t = clock.getElapsedTime();
     const p = Number(hero.style.getPropertyValue("--p")) || 0;
-    mouse.x += (mouse.tx - mouse.x) * 0.05;
-    mouse.y += (mouse.ty - mouse.y) * 0.05;
+    mouse.x += (mouse.tx - mouse.x) * 0.14;
+    mouse.y += (mouse.ty - mouse.y) * 0.14;
 
     particles.rotation.y = t * 0.02 + mouse.x * 0.25;
     particles.rotation.x = mouse.y * 0.15 + p * 0.4;
