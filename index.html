@@ -227,33 +227,103 @@
 
     <!-- ================= PROYECTOS ================= -->
     <section id="proyectos" class="section">
-      <div class="wrap panel soon-panel" data-spot>
+      <div class="wrap panel">
         <header class="section-head">
           <span class="section-num" aria-hidden="true">03</span>
           <h2 data-split>Proyectos</h2>
-          <p data-reveal="up">Estoy preparando esta sección. Muy pronto vas a encontrar aquí mis trabajos destacados.</p>
+          <p data-reveal="up">Proyectos que construí de principio a fin. El código de cada uno está abierto en GitHub.</p>
         </header>
-        <div class="soon">
-          <div class="cube-scene" aria-hidden="true">
-            <div class="cube" data-cube>
-              <span class="face f1">PRONTO</span>
-              <span class="face f2">&lt;/&gt;</span>
-              <span class="face f3">SL</span>
-              <span class="face f4">✦</span>
-              <span class="face f5"></span>
-              <span class="face f6"></span>
+        <div class="projects" data-stagger>
+
+          <article class="project" data-tilt data-spot>
+            <div class="project-cover" aria-hidden="true">
+              <svg viewBox="0 0 320 180">
+                <circle class="pc-line" cx="160" cy="92" r="62" />
+                <ellipse class="pc-faint" cx="160" cy="92" rx="26" ry="62" />
+                <ellipse class="pc-faint" cx="160" cy="92" rx="48" ry="62" />
+                <path class="pc-faint" d="M98 92h124M106 62h108M106 122h108" />
+                <path class="pc-route" d="M84 156C104 50 230 24 282 70" />
+                <circle class="pc-dot" cx="84" cy="156" r="4" />
+                <circle class="pc-dot" cx="282" cy="70" r="4" />
+                <path class="pc-pin" d="M282 56c-6 0-10 4-10 10 0 7 10 18 10 18s10-11 10-18c0-6-4-10-10-10z" />
+              </svg>
+              <span class="project-index">01</span>
             </div>
-          </div>
-          <div class="soon-copy">
-            <p class="soon-word" data-reveal="clip"><span>Próximamente</span></p>
-            <ul class="soon-cards" data-stagger>
-              <li><span>Proyecto 01</span><b>En construcción</b></li>
-              <li><span>Proyecto 02</span><b>En construcción</b></li>
-              <li><span>Proyecto 03</span><b>En construcción</b></li>
-            </ul>
-            <a href="https://github.com/samuelLicht" target="_blank" rel="noopener" class="link-arrow" data-reveal="up">Mientras tanto, mira mi GitHub <span aria-hidden="true">↗</span></a>
-          </div>
+            <div class="project-body">
+              <p class="project-kind">App web · Full stack</p>
+              <h3>Atlas</h3>
+              <p class="project-pitch">Planificador de viajes que empieza con un planeta 3D y baja hasta el mapa de la calle.</p>
+              <p>Arma itinerarios por días con rutas entre paradas, sugerencias con IA que solo usan lugares reales, inicio de sesión con Google y viajes para compartir. Desplegado en planes gratuitos.</p>
+              <ul class="project-stack">
+                <li>React</li><li>TypeScript</li><li>three.js</li><li>MapLibre</li><li>Spring Boot</li><li>PostgreSQL</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://atlas-iota-bice.vercel.app/" target="_blank" rel="noopener" class="link-arrow">Ver demo <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/samuelLicht/atlas" target="_blank" rel="noopener" class="link-arrow">Repositorio <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" data-tilt data-spot>
+            <div class="project-cover" aria-hidden="true">
+              <svg viewBox="0 0 320 180">
+                <path class="pc-faint" d="M40 48v84M92 48v84M138 48v84M180 48v84M218 48v84M252 48v84M282 48v84" />
+                <path class="pc-line" d="M28 48h270M28 64.8h270M28 81.6h270M28 98.4h270M28 115.2h270M28 132h270" />
+                <path class="pc-bar" d="M34 46v88" />
+                <circle class="pc-dot" cx="115" cy="90" r="5" />
+                <circle class="pc-dot" cx="199" cy="90" r="5" />
+                <circle class="pc-hot" cx="159" cy="73" r="7" />
+                <circle class="pc-hot" cx="235" cy="107" r="7" />
+                <path class="pc-route" d="M92 158c12-14 20 14 32 0s20 14 32 0 20 14 32 0 20 14 32 0 20 14 32 0 20 14 32 0" />
+              </svg>
+              <span class="project-index">02</span>
+            </div>
+            <div class="project-body">
+              <p class="project-kind">App de escritorio</p>
+              <h3>Fretlab</h3>
+              <p class="project-pitch">Mi laboratorio para aprender guitarra eléctrica, todo en una sola app.</p>
+              <p>Tablaturas con reproducción MIDI, metrónomo, afinador por micrófono, presets de amplificador, rutina de práctica, visualizador 3D que reacciona al sonido y un módulo de inglés. Funciona local, sin cuentas ni servidores.</p>
+              <ul class="project-stack">
+                <li>Tauri 2</li><li>Rust</li><li>React</li><li>TypeScript</li><li>SQLite</li><li>three.js</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/samuelLicht/fretlab" target="_blank" rel="noopener" class="link-arrow">Repositorio <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" data-tilt data-spot>
+            <div class="project-cover" aria-hidden="true">
+              <svg viewBox="0 0 320 180">
+                <rect class="pc-faint" x="36" y="40" width="58" height="74" rx="6" />
+                <rect class="pc-line" x="46" y="52" width="58" height="74" rx="6" />
+                <path class="pc-faint" d="M56 72h38M56 84h38M56 96h26M56 108h32" />
+                <path class="pc-route" d="M108 90c30 0 30-34 60-34M108 90c30 0 30 34 60 34" />
+                <circle class="pc-dot" cx="168" cy="56" r="4" />
+                <circle class="pc-dot" cx="168" cy="124" r="4" />
+                <path class="pc-line" d="M186 38h92a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10h-62l-18 14V88h-12a10 10 0 0 1-10-10V48a10 10 0 0 1 10-10z" />
+                <path class="pc-faint" d="M196 56h76M196 70h52" />
+                <path class="pc-hotline" d="M204 116h80a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-80a8 8 0 0 1-8-8v-20a8 8 0 0 1 8-8z" />
+                <path class="pc-check" d="M212 134l8 7 14-14" />
+              </svg>
+              <span class="project-index">03</span>
+            </div>
+            <div class="project-body">
+              <p class="project-kind">Inteligencia artificial</p>
+              <h3>Chatbot RAG</h3>
+              <p class="project-pitch">Chatbot que responde solo con lo que dicen sus documentos.</p>
+              <p>Arquitectura RAG para Latinoamérica Comparte: búsqueda semántica con FAISS y embeddings multilingües, reordenamiento de resultados, generación con Qwen y una verificación que descarta frases sin respaldo en las fuentes. Empezó como proyecto de equipo en la universidad.</p>
+              <ul class="project-stack">
+                <li>Python</li><li>Flask</li><li>FAISS</li><li>Sentence Transformers</li><li>Transformers</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/samuelLicht/rag-chatbot" target="_blank" rel="noopener" class="link-arrow">Repositorio <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
         </div>
+        <a href="https://github.com/samuelLicht" target="_blank" rel="noopener" class="link-arrow projects-more" data-reveal="up">Ver más en mi GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
