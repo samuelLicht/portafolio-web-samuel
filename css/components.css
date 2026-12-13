@@ -365,7 +365,8 @@
   transform: none;
 }
 
-.btn i {
+.btn i,
+.btn .ico {
   font-size: 1.1rem;
 }
 

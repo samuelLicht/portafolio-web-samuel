@@ -91,6 +91,16 @@ html.scroll-locked body {
   margin-inline: auto;
 }
 
+/* Iconos del sprite (assets/icons.svg): toman el tamaño y color del texto */
+.ico {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: currentColor;
+  vertical-align: -0.125em;
+}
+
 /* Grano sutil sobre toda la página */
 .grain {
   position: fixed;
