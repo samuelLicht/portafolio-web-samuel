@@ -1,5 +1,5 @@
 /* Escena 3D del hero con three.js (CDN gratuito): partículas, halo y poliedros */
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js";
 
 export function initScene({ reduceMotion = false } = {}) {
   const canvas = document.querySelector(".hero-canvas");
@@ -7,13 +7,15 @@ export function initScene({ reduceMotion = false } = {}) {
   const photo = document.querySelector(".hero-photo");
   if (!canvas || !hero) return;
 
+  // En pantallas de alta densidad el suavizado casi no se nota y cuesta mucho a la GPU
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: dpr < 1.5, alpha: true, powerPreference: "low-power" });
   } catch (e) {
     return; // sin WebGL: la página sigue funcionando sin la escena
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(dpr);
   renderer.setClearColor(0x000000, 0);
 
   const scene = new THREE.Scene();
@@ -192,10 +194,11 @@ export function initScene({ reduceMotion = false } = {}) {
     raf = requestAnimationFrame(loop);
   };
   const start = () => { if (!raf) raf = requestAnimationFrame(loop); };
+  // Solo dibuja mientras se ve una parte apreciable del hero
   new IntersectionObserver((entries) => {
-    visible = entries[0].isIntersecting;
+    visible = entries[0].intersectionRatio > 0.12;
     if (visible) start();
-  }).observe(hero);
+  }, { threshold: [0, 0.12, 0.3] }).observe(hero);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) start(); });
   start();
 }

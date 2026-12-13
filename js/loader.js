@@ -10,7 +10,7 @@ export function runLoader() {
   }
 
   return new Promise((resolve) => {
-    const duration = 1500;
+    const duration = 800;
     const start = performance.now();
     let done = false;
 
@@ -33,7 +33,7 @@ export function runLoader() {
       const eased = 1 - Math.pow(1 - t, 3);
       if (counter) counter.textContent = String(Math.round(eased * 100)).padStart(3, "0");
       if (t < 1) requestAnimationFrame(tick);
-      else setTimeout(finish, 180);
+      else setTimeout(finish, 100);
     };
     requestAnimationFrame(tick);
 

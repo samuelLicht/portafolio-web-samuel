@@ -132,8 +132,8 @@ html.scroll-locked body {
 /* Hijos escalonados */
 .js [data-stagger] > * {
   transition:
-    opacity 0.8s var(--ease-out) calc(var(--i, 0) * 80ms),
-    transform 0.8s var(--ease-out) calc(var(--i, 0) * 80ms);
+    opacity 0.6s var(--ease-out) calc(var(--i, 0) * 60ms),
+    transform 0.6s var(--ease-out) calc(var(--i, 0) * 60ms);
 }
 
 .js [data-stagger]:not(.is-in) > * {
@@ -144,15 +144,14 @@ html.scroll-locked body {
 /* Titulares partidos en letras */
 .split-char {
   display: inline-block;
-  will-change: transform;
 }
 
 .js [data-split] .split-char {
   transform: translateY(105%) rotate(6deg);
   opacity: 0;
   transition:
-    transform 0.9s var(--ease-out) calc(var(--ci, 0) * 28ms),
-    opacity 0.9s var(--ease-out) calc(var(--ci, 0) * 28ms);
+    transform 0.7s var(--ease-out) calc(var(--ci, 0) * 22ms),
+    opacity 0.7s var(--ease-out) calc(var(--ci, 0) * 22ms);
 }
 
 .js [data-split].is-in .split-char {

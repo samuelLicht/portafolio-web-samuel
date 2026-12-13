@@ -53,5 +53,5 @@
   --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
   --t-fast: 180ms;
   --t-base: 360ms;
-  --t-slow: 900ms;
+  --t-slow: 650ms;
 }

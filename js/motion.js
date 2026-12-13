@@ -111,7 +111,7 @@ export function initReveals() {
         io.unobserve(entry.target);
       });
     },
-    { rootMargin: "0px 0px -12% 0px", threshold: 0.08 }
+    { rootMargin: "0px 0px -6% 0px", threshold: 0.08 }
   );
 
   // El hero espera a que termine el loader
@@ -147,23 +147,37 @@ export function initCounters() {
   whenReady(() => els.forEach((el) => io.observe(el)));
 }
 
-/* ---------- Scroll: progreso, parallax, palabras, proceso, cubo ---------- */
+/* ---------- Scroll: progreso, parallax, palabras y proceso ---------- */
 export function initScrollEffects() {
   const nav = document.querySelector(".nav");
   const progress = document.querySelector(".scroll-progress");
   const hero = document.querySelector("[data-hero]");
   const speedEls = [...document.querySelectorAll("[data-speed]")];
-  const scrubEls = [...document.querySelectorAll("[data-scrub-words]")];
+  const scrubs = [...document.querySelectorAll("[data-scrub-words]")].map((el) => ({
+    el,
+    words: [...el.querySelectorAll(".scrub-word")],
+    lit: -1,
+  }));
   const process = document.querySelector("[data-process]");
   const steps = process ? [...process.querySelectorAll(".step")] : [];
-  const cube = document.querySelector("[data-cube]");
   let lastY = window.scrollY;
   let ticking = false;
 
+  // Medidas que solo cambian al redimensionar: se leen una vez y no en cada cuadro
+  let vh = 0, max = 0, heroH = 0;
+  const measure = () => {
+    vh = window.innerHeight;
+    max = document.documentElement.scrollHeight - vh;
+    heroH = hero ? hero.offsetHeight : vh;
+  };
+
   const update = () => {
+    // 1) Todas las lecturas primero, para no forzar el cálculo del diseño varias veces
     const y = window.scrollY;
-    const vh = window.innerHeight;
-    const max = document.documentElement.scrollHeight - vh;
+    const scrubRects = scrubs.map((s) => s.el.getBoundingClientRect());
+    const procRect = process ? process.getBoundingClientRect() : null;
+
+    // 2) Después, todas las escrituras
     progress?.style.setProperty("--progress", max > 0 ? (y / max).toFixed(4) : 0);
 
     nav.classList.toggle("is-scrolled", y > 24);
@@ -173,35 +187,29 @@ export function initScrollEffects() {
     lastY = y;
 
     if (hero) {
-      const p = clamp(y / (hero.offsetHeight || vh), 0, 1);
+      const p = clamp(y / (heroH || vh), 0, 1);
       hero.style.setProperty("--p", reduceMotion ? 0 : p.toFixed(4));
     }
 
-    if (!reduceMotion) {
+    if (!reduceMotion && y <= vh * 1.4) {
       speedEls.forEach((el) => {
-        if (y > vh * 1.4) return;
         el.style.transform = `translate3d(0, ${(y * Number(el.dataset.speed)).toFixed(1)}px, 0)`;
       });
     }
 
-    scrubEls.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      const words = el.querySelectorAll(".scrub-word");
+    scrubs.forEach((s, i) => {
+      const r = scrubRects[i];
       const t = reduceMotion ? 1 : clamp((vh * 0.85 - r.top) / (r.height + vh * 0.35), 0, 1);
-      const lit = Math.round(t * words.length);
-      words.forEach((w, i) => w.classList.toggle("is-lit", i < lit));
+      const lit = Math.round(t * s.words.length);
+      if (lit === s.lit) return; // nada cambió: no tocar el DOM
+      s.lit = lit;
+      s.words.forEach((w, j) => w.classList.toggle("is-lit", j < lit));
     });
 
-    if (process) {
-      const r = process.getBoundingClientRect();
-      const t = clamp((vh * 0.6 - r.top) / r.height, 0, 1);
+    if (procRect) {
+      const t = clamp((vh * 0.6 - procRect.top) / procRect.height, 0, 1);
       process.style.setProperty("--fill", reduceMotion ? 1 : t.toFixed(4));
-      steps.forEach((s, i) => s.classList.toggle("is-active", t > (i + 0.35) / steps.length));
-    }
-
-    if (cube && !reduceMotion) {
-      const r = cube.getBoundingClientRect();
-      cube.style.setProperty("--spin", `${((vh - r.top) * 0.35).toFixed(1)}deg`);
+      steps.forEach((st, i) => st.classList.toggle("is-active", t > (i + 0.35) / steps.length));
     }
 
     ticking = false;
@@ -210,7 +218,9 @@ export function initScrollEffects() {
   window.addEventListener("scroll", () => {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
   }, { passive: true });
-  window.addEventListener("resize", update);
+  window.addEventListener("resize", () => { measure(); update(); });
+  window.addEventListener("load", measure);
+  measure();
   update();
 }
 
@@ -300,21 +310,23 @@ export function initPointer() {
   const dot = cursor.querySelector(".cursor-dot");
   const ring = cursor.querySelector(".cursor-ring");
   root.classList.add("has-cursor");
-  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my, last = performance.now();
-  window.addEventListener("pointermove", (e) => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.opacity = "1";
-    dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-  }, { passive: true });
+  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my, last = 0, raf = 0;
+  // El anillo solo se anima mientras se está moviendo: quieto, no gasta cuadros
   const loop = (now) => {
-    const k = 1 - Math.pow(1 - 0.45, (now - last) / 16.7);
+    const k = last ? 1 - Math.pow(1 - 0.45, (now - last) / 16.7) : 0.45;
     last = now;
     rx += (mx - rx) * k;
     ry += (my - ry) * k;
     ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
-    requestAnimationFrame(loop);
+    if (Math.abs(mx - rx) < 0.2 && Math.abs(my - ry) < 0.2) { raf = 0; last = 0; return; }
+    raf = requestAnimationFrame(loop);
   };
-  requestAnimationFrame(loop);
+  window.addEventListener("pointermove", (e) => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.opacity = "1";
+    dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+    if (!raf) raf = requestAnimationFrame(loop);
+  }, { passive: true });
   document.addEventListener("pointerover", (e) => {
     cursor.classList.toggle("is-hover", !!e.target.closest("a, button, [data-tilt]"));
   });
@@ -378,17 +390,6 @@ export function initPointer() {
       const py = e.clientY / innerHeight - 0.5;
       photo.style.setProperty("--mx-p", `${(px * -14).toFixed(1)}px`);
       photo.style.setProperty("--my-p", `${(py * -10).toFixed(1)}px`);
-    });
-  }
-
-  // Cubo: sigue al puntero
-  const cube = document.querySelector("[data-cube]");
-  const scene = cube?.closest(".soon-panel");
-  if (cube && scene) {
-    scene.addEventListener("pointermove", (e) => {
-      const r = scene.getBoundingClientRect();
-      cube.style.setProperty("--cx", `${(((e.clientX - r.left) / r.width - 0.5) * 50).toFixed(1)}deg`);
-      cube.style.setProperty("--cy", `${(((e.clientY - r.top) / r.height - 0.5) * -40).toFixed(1)}deg`);
     });
   }
 }

@@ -8,6 +8,7 @@ import {
   initNav,
   initPointer,
   initStackFilters,
+  whenReady,
 } from "./motion.js";
 import { initQR } from "./qr.js";
 
@@ -21,7 +22,13 @@ initStackFilters();
 initQR();
 runLoader();
 
-// La escena 3D se carga aparte: si el CDN falla, el resto del sitio sigue igual
-import("./scene.js")
-  .then(({ initScene }) => initScene({ reduceMotion }))
-  .catch(() => {});
+// La escena 3D se carga aparte y cuando la página ya está lista,
+// para no competir con la carga inicial. Si el CDN falla, el resto sigue igual.
+const loadScene = () =>
+  import("./scene.js")
+    .then(({ initScene }) => initScene({ reduceMotion }))
+    .catch(() => {});
+whenReady(() => {
+  if ("requestIdleCallback" in window) requestIdleCallback(loadScene, { timeout: 1200 });
+  else setTimeout(loadScene, 200);
+});
