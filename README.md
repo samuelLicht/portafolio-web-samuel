@@ -14,29 +14,33 @@ Su objetivo es presentar mi perfil, mi ruta de aprendizaje, mis certificaciones,
 
 ## Diseño
 
-- Identidad visual en negro y dorado champagne, con colores y tipografías centralizados en `css/tokens.css`.
-- Intro animada con el monograma SL y frases en japonés (una sola vez por sesión; se puede saltar con clic o `Esc`).
-- Navegación con indicador de sección activa, menú móvil a pantalla completa y botón para volver arriba.
-- Animaciones ligadas al scroll: títulos que aparecen palabra por palabra, texto que se ilumina al bajar, línea de tiempo y venas doradas tipo kintsugi.
-- Diseño responsive y compatible con `prefers-reduced-motion`.
-- Tipografías: Cormorant Garamond, Inter, JetBrains Mono y Noto Serif JP (Google Fonts).
+- Estilo editorial oscuro en negro, vino y crema, con colores y tipografías centralizados en `css/tokens.css`.
+- Hero con el título "PORTAFOLIO" gigante que aparece letra por letra, foto con halo y escena 3D (partículas, anillo orbital y poliedros en alambre) hecha con three.js que reacciona al mouse y al scroll.
+- Loader con el monograma SL y contador (una sola vez por sesión; se puede saltar con clic o `Esc`).
+- Animaciones al hacer scroll: títulos que suben letra por letra, texto que se ilumina al bajar, línea de proceso que se llena, parallax y cubo 3D.
+- Interacciones: tarjetas con inclinación 3D y luz que sigue al puntero, botones magnéticos, cursor personalizado y filtros en la sección de herramientas.
+- Al elegir una sección en el menú, su título hace una ola y el panel se ilumina.
+- Diseño responsive, menú móvil a pantalla completa y compatible con `prefers-reduced-motion`.
+- Tipografías: Anton, Inter, Instrument Serif, JetBrains Mono y Mrs Saint Delafield (Google Fonts). Iconos de Devicon.
 
 ## Tecnologías utilizadas
 
 - HTML
 - CSS
 - JavaScript
+- three.js (desde CDN, para la escena 3D)
 - Git
 - GitHub
 
 ## Secciones del portafolio
 
 - Inicio
+- Qué hago
+- Mi proceso
+- Proyectos (próximamente)
 - Sobre mí
-- Ruta de aprendizaje
 - Certificaciones
-- Tecnologías
-- Proyectos
+- Herramientas
 - Contacto
 
 ## Ruta de aprendizaje
@@ -63,19 +67,21 @@ portafolio-web-samuel/
 ├── README.md
 ├── css/
 │   ├── tokens.css        # colores, tipografías y medidas
-│   ├── base.css          # reset y estilos globales
-│   ├── components.css    # intro, navegación, botones
-│   └── sections.css      # hero, secciones y animaciones de scroll
+│   ├── base.css          # reset, estilos globales y reveals
+│   ├── components.css    # loader, cursor, navegación, botones y paneles
+│   └── sections.css      # hero y secciones
 ├── js/
-│   ├── main.js           # navegación, menú móvil y reveals
-│   ├── intro.js          # intro SL
-│   └── scroll.js         # animaciones ligadas al scroll
+│   ├── main.js           # arranque del sitio
+│   ├── loader.js         # loader SL
+│   ├── motion.js         # animaciones de scroll, navegación e interacción
+│   ├── scene.js          # escena 3D del hero (three.js)
+│   └── qr.js             # código QR hacia GitHub
 └── assets/
     ├── favicon.svg
     ├── img/
-    │   ├── logo-sl.webp
-    │   ├── perfil-hero.webp
-    │   └── perfil.jpg
+    │   ├── samuel-hero.webp
+    │   ├── samuel-sobre-mi.webp
+    │   └── og-image.jpg
     └── docs/
         ├── Samuel_Rodolfo_Diaz_Licht_CV.pdf
         ├── AWS_Cloud_Practitioner_Essentials_ESP_LATAM.pdf
@@ -118,6 +124,7 @@ o abrir la carpeta en VS Code y usar la extensión Live Server.
 - Se agregó intro animada con el monograma SL y frases en japonés.
 - Se agregó sección de certificaciones.
 - Se agregaron animaciones de scroll, menú móvil y botón para volver arriba.
+- Se rediseñó todo el portafolio con estilo editorial oscuro en vino y crema, nueva foto, escena 3D, animaciones de scroll e interacción, y la sección de proyectos quedó como "próximamente".
 
 ## Autor
 
