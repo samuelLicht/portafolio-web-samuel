@@ -16,7 +16,7 @@ Su objetivo es presentar mi perfil, mi ruta de aprendizaje, mis certificaciones,
 
 - Estilo editorial oscuro en negro, vino y crema, con colores y tipografías centralizados en `css/tokens.css`.
 - Hero con el título "PORTAFOLIO" gigante que aparece letra por letra, foto con halo y escena 3D (partículas, anillo orbital y poliedros en alambre) hecha con three.js que reacciona al mouse y al scroll.
-- Loader con el monograma SL y contador (una sola vez por sesión; se puede saltar con clic o `Esc`).
+- Pantalla de carga con el SL rojo, una barra que se va llenando y hojas rojas cayendo, hecha en CSS y SVG (una sola vez por sesión; se puede saltar con clic o `Esc`).
 - Animaciones al hacer scroll: títulos que suben letra por letra, texto que se ilumina al bajar, línea de proceso que se llena y parallax.
 - Interacciones: tarjetas con inclinación 3D y luz que sigue al puntero, botones magnéticos, cursor personalizado y filtros en la sección de herramientas.
 - Al elegir una sección en el menú, su título hace una ola y el panel se ilumina.
