@@ -17,11 +17,11 @@ Su objetivo es presentar mi perfil, mi ruta de aprendizaje, mis certificaciones,
 - Estilo editorial oscuro en negro, vino y crema, con colores y tipografías centralizados en `css/tokens.css`.
 - Hero con el título "PORTAFOLIO" gigante que aparece letra por letra, foto con halo y escena 3D (partículas, anillo orbital y poliedros en alambre) hecha con three.js que reacciona al mouse y al scroll.
 - Loader con el monograma SL y contador (una sola vez por sesión; se puede saltar con clic o `Esc`).
-- Animaciones al hacer scroll: títulos que suben letra por letra, texto que se ilumina al bajar, línea de proceso que se llena, parallax y cubo 3D.
+- Animaciones al hacer scroll: títulos que suben letra por letra, texto que se ilumina al bajar, línea de proceso que se llena y parallax.
 - Interacciones: tarjetas con inclinación 3D y luz que sigue al puntero, botones magnéticos, cursor personalizado y filtros en la sección de herramientas.
 - Al elegir una sección en el menú, su título hace una ola y el panel se ilumina.
 - Diseño responsive, menú móvil a pantalla completa y compatible con `prefers-reduced-motion`.
-- Tipografías: Anton, Inter, Instrument Serif, JetBrains Mono y Mrs Saint Delafield (Google Fonts). Iconos de Devicon.
+- Tipografías: Anton, Inter, Instrument Serif, JetBrains Mono y Mrs Saint Delafield (Google Fonts). Iconos de Devicon en un sprite SVG propio (`assets/icons.svg`) con solo los que usa el sitio.
 
 ## Tecnologías utilizadas
 
@@ -37,7 +37,7 @@ Su objetivo es presentar mi perfil, mi ruta de aprendizaje, mis certificaciones,
 - Inicio
 - Qué hago
 - Mi proceso
-- Proyectos (próximamente)
+- Proyectos: Atlas, Fretlab y Chatbot RAG
 - Sobre mí
 - Certificaciones
 - Herramientas
@@ -78,6 +78,7 @@ portafolio-web-samuel/
 │   └── qr.js             # código QR hacia GitHub
 └── assets/
     ├── favicon.svg
+    ├── icons.svg         # iconos de las herramientas (Devicon, MIT)
     ├── img/
     │   ├── samuel-hero.webp
     │   ├── samuel-sobre-mi.webp
@@ -125,6 +126,8 @@ o abrir la carpeta en VS Code y usar la extensión Live Server.
 - Se agregó sección de certificaciones.
 - Se agregaron animaciones de scroll, menú móvil y botón para volver arriba.
 - Se rediseñó todo el portafolio con estilo editorial oscuro en vino y crema, nueva foto, escena 3D, animaciones de scroll e interacción, y la sección de proyectos quedó como "próximamente".
+- Se agregaron los proyectos Atlas, Fretlab y Chatbot RAG con enlace a sus repositorios.
+- Se mejoró el rendimiento: los iconos pasaron de una fuente de 1,2 MB a un sprite SVG de 27 KB, la escena 3D usa la versión minificada de three.js y carga después de la página, el loader y las animaciones son más rápidos y el scroll hace menos trabajo por cuadro.
 
 ## Autor
 
