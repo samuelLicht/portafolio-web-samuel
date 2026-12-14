@@ -10,7 +10,7 @@ Este es mi portafolio web personal, creado para mostrar mis proyectos, habilidad
 
 El proyecto es una página web personal estática desarrollada con HTML, CSS y JavaScript, sin frameworks ni dependencias.
 
-Su objetivo es presentar mi perfil, mi ruta de aprendizaje, mis certificaciones, mis tecnologías y mis proyectos destacados.
+Su objetivo es presentar mi perfil, mi ruta de aprendizaje, mi formación en AWS, mis tecnologías y mis proyectos destacados.
 
 ## Diseño
 
@@ -39,7 +39,7 @@ Su objetivo es presentar mi perfil, mi ruta de aprendizaje, mis certificaciones,
 - Mi proceso
 - Proyectos: Atlas, Fretlab y Chatbot RAG
 - Sobre mí
-- Certificaciones
+- Formación en AWS
 - Herramientas
 - Contacto
 
@@ -128,6 +128,7 @@ o abrir la carpeta en VS Code y usar la extensión Live Server.
 - Se rediseñó todo el portafolio con estilo editorial oscuro en vino y crema, nueva foto, escena 3D, animaciones de scroll e interacción, y la sección de proyectos quedó como "próximamente".
 - Se agregaron los proyectos Atlas, Fretlab y Chatbot RAG con enlace a sus repositorios.
 - Se mejoró el rendimiento: los iconos pasaron de una fuente de 1,2 MB a un sprite SVG de 27 KB, la escena 3D usa la versión minificada de three.js y carga después de la página, el loader y las animaciones son más rápidos y el scroll hace menos trabajo por cuadro.
+- Se cambió la sección de certificaciones por un bloque "Formación en AWS" con los cinco cursos completados y el enlace a cada constancia.
 
 ## Autor
 
