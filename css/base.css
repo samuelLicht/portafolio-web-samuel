@@ -205,3 +205,8 @@ html.scroll-locked body {
     clip-path: none !important;
   }
 }
+
+/* Mientras se aplica el español guardado, sin parpadeo del inglés */
+.i18n-wait body {
+  visibility: hidden;
+}

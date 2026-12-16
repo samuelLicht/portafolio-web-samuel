@@ -343,10 +343,67 @@
 .nav-toggle[aria-expanded="true"] span:nth-child(1) { top: 21px; transform: rotate(45deg); }
 .nav-toggle[aria-expanded="true"] span:nth-child(2) { top: 21px; transform: rotate(-45deg); }
 
+/* Cambio de idioma: EN / ES, el activo resaltado */
+.nav > nav {
+  margin-inline-start: auto;
+}
+
+.lang-switch {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(11, 6, 6, 0.5);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.lang-switch span {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 100%;
+  padding-inline: 0.45rem;
+  border-radius: 999px;
+  color: var(--text-3);
+  transition: background var(--t-base) var(--ease-out), color var(--t-fast) var(--ease);
+}
+
+html[lang="en"] .lang-switch [data-l="en"],
+html[lang="es"] .lang-switch [data-l="es"] {
+  background: var(--red);
+  color: var(--cream);
+}
+
+.lang-switch:hover {
+  border-color: var(--red-line);
+}
+
+html[lang="en"] .lang-switch:hover [data-l="es"],
+html[lang="es"] .lang-switch:hover [data-l="en"] {
+  color: var(--cream);
+}
+
+.lang-switch:active {
+  transform: scale(0.96);
+}
+
 @media (max-width: 1080px) {
   .nav-toggle {
     display: block;
   }
+
+  .nav > nav { order: 1; }
+  .lang-switch { order: 2; height: 44px; padding: 4px; }
+  .lang-switch span { min-width: 38px; }
+  .nav-toggle { order: 3; }
 
   .nav-links {
     position: fixed;

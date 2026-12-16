@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Samuel Licht | Portafolio</title>
-  <meta name="description" content="Portafolio de Samuel Licht, estudiante de Ingeniería de Sistemas en la Universidad Santo Tomás (Tunja) enfocado en desarrollo web, backend, inteligencia artificial y análisis de datos." />
+  <title>Samuel Licht | Portfolio</title>
+  <meta name="description" content="Portfolio of Samuel Licht, Systems Engineering student at Universidad Santo Tomás (Tunja, Colombia) focused on full stack development, artificial intelligence and desktop applications." />
   <meta name="theme-color" content="#0b0606" />
-  <meta property="og:title" content="Samuel Licht | Portafolio" />
-  <meta property="og:description" content="Desarrollo web, backend, datos e inteligencia artificial." />
+  <meta property="og:title" content="Samuel Licht | Portfolio" />
+  <meta property="og:description" content="Full stack development, artificial intelligence and desktop applications." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="es_CO" />
   <meta property="og:image" content="assets/img/og-image.jpg" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -18,6 +20,9 @@
       var r = d.documentElement, seen = false;
       var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       r.classList.add("js");
+      // Idioma: inglés por defecto; el visitante puede elegir español y se recuerda
+      try { if (localStorage.getItem("sl-lang") === "es") { r.lang = "es"; r.classList.add("i18n-wait"); } } catch (e) {}
+      setTimeout(function () { r.classList.remove("i18n-wait"); }, 1500);
       try { seen = sessionStorage.getItem("sl-loader") === "1"; } catch (e) {}
       if (seen || reduce) { r.classList.add("ready"); }
       else { r.classList.add("loading", "scroll-locked"); }
@@ -38,7 +43,7 @@
   <link rel="preload" as="image" href="assets/img/samuel-hero.webp" type="image/webp" />
 </head>
 <body>
-  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+  <a href="#contenido" class="skip-link" data-i18n="skip">Skip to content</a>
 
   <!-- Loader: SL rojo con barra de carga y hojas cayendo -->
   <div class="loader" id="loader" aria-hidden="true">
@@ -77,7 +82,7 @@
         </g>
       </svg>
       <div class="loader-bar"><span class="loader-fill"></span></div>
-      <p class="loader-cap">Cargando portafolio <b data-loader-count>000</b>%</p>
+      <p class="loader-cap"><span data-i18n="loader">Loading portfolio</span> <b data-loader-count>000</b>%</p>
     </div>
   </div>
 
@@ -86,25 +91,28 @@
 
   <header class="nav">
     <div class="scroll-progress" aria-hidden="true"></div>
-    <a href="#inicio" class="nav-brand" aria-label="Samuel Licht, ir al inicio">
+    <a href="#inicio" class="nav-brand" aria-label="Samuel Licht, go to the top" data-i18n-attr="aria-label:nav.brand">
       <span class="mono" aria-hidden="true">SL</span>
       <span class="nav-brand-name">Samuel Licht</span>
     </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
       <span></span><span></span>
     </button>
-    <nav aria-label="Principal">
+    <nav aria-label="Main" data-i18n-attr="aria-label:nav.label">
       <ul class="nav-links" id="menu">
-        <li><a href="#que-hago"><i>01</i>Qué hago</a></li>
-        <li><a href="#proceso"><i>02</i>Proceso</a></li>
-        <li><a href="#proyectos"><i>03</i>Proyectos</a></li>
-        <li><a href="#sobre-mi"><i>04</i>Sobre mí</a></li>
-        <li><a href="#formacion"><i>05</i>Formación AWS</a></li>
-        <li><a href="#stack"><i>06</i>Stack</a></li>
-        <li><a href="#contacto"><i>07</i>Contacto</a></li>
+        <li><a href="#que-hago"><i>01</i><span data-i18n="nav.what">What I do</span></a></li>
+        <li><a href="#proceso"><i>02</i><span data-i18n="nav.process">Process</span></a></li>
+        <li><a href="#proyectos"><i>03</i><span data-i18n="projects.title">Projects</span></a></li>
+        <li><a href="#sobre-mi"><i>04</i><span data-i18n="about.title">About me</span></a></li>
+        <li><a href="#formacion"><i>05</i><span data-i18n="nav.aws">AWS Training</span></a></li>
+        <li><a href="#stack"><i>06</i><span>Stack</span></a></li>
+        <li><a href="#contacto"><i>07</i><span data-i18n="nav.contact">Contact</span></a></li>
         <li class="nav-indicator" aria-hidden="true"></li>
       </ul>
     </nav>
+    <button class="lang-switch" type="button" data-lang-switch lang="es" aria-label="Ver el portafolio en español">
+      <span data-l="en" aria-hidden="true">EN</span><span data-l="es" aria-hidden="true">ES</span>
+    </button>
   </header>
 
   <main id="contenido">
@@ -115,39 +123,39 @@
       <div class="hero-glow" aria-hidden="true"></div>
 
       <div class="hero-top" data-reveal="fade" style="--d:0">
-        <span>Samuel Licht — Portafolio</span>
+        <span data-i18n="hero.top">Samuel Licht — Portfolio</span>
         <i class="hero-top-line"></i>
-        <span class="status"><b class="status-dot"></b>Abierto a prácticas</span>
+        <span class="status"><b class="status-dot"></b><span data-i18n="hero.status">Open to work</span></span>
       </div>
 
-      <h1 class="hero-title" aria-label="Portafolio de Samuel Licht">
-        <span class="hero-word" aria-hidden="true" data-hero-word>PORTAFOLIO</span>
+      <h1 class="hero-title" aria-label="Samuel Licht's portfolio" data-i18n-attr="aria-label:hero.h1">
+        <span class="hero-word" aria-hidden="true" data-hero-word data-i18n="hero.word">PORTFOLIO</span>
       </h1>
 
       <div class="hero-stage">
         <div class="hero-left" data-speed="-0.06">
-          <p class="hero-tags" data-reveal="up" style="--d:2">Software <em>/</em> Web <em>/</em> Datos</p>
+          <p class="hero-tags" data-reveal="up" style="--d:2" data-i18n="hero.tags">Software <em>/</em> Web <em>/</em> Data</p>
           <ul class="hero-sublist" data-reveal="up" style="--d:3">
-            <li>Desarrollo web</li>
-            <li>Backend &amp; APIs</li>
-            <li>Inteligencia artificial</li>
+            <li data-i18n="hero.sub1">Full stack development</li>
+            <li data-i18n="ai">Artificial intelligence</li>
+            <li data-i18n="hero.sub3">Desktop apps</li>
           </ul>
           <span class="hero-rule" data-reveal="line" style="--d:4"></span>
           <blockquote class="hero-quote" data-reveal="up" style="--d:5">
             <span class="quote-mark" aria-hidden="true">“</span>
-            <p>Sin desafío no hay crecimiento. El futuro lo construyo con mis propias manos.</p>
+            <p data-i18n="hero.quote">Without challenge there is no growth. I build my future with my own hands.</p>
             <span class="hero-jp" lang="ja" aria-hidden="true">挑戦なくして成長なし</span>
           </blockquote>
         </div>
 
         <div class="hero-visual" data-speed="0.04">
           <div class="hero-photo" data-reveal="photo" style="--d:2">
-            <img src="assets/img/samuel-hero.webp" width="1100" height="1100" alt="Retrato de Samuel Licht con gafas redondas y cuello alto negro" fetchpriority="high" />
+            <img src="assets/img/samuel-hero.webp" width="1100" height="1100" alt="Portrait of Samuel Licht wearing round glasses and a black turtleneck" data-i18n-attr="alt:hero.alt" fetchpriority="high" />
           </div>
           <div class="hero-badge" aria-hidden="true">
             <svg viewBox="0 0 200 200">
               <defs><path id="badge-circle" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" /></defs>
-              <text><textPath href="#badge-circle">CÓDIGO · DATOS · IA · BACKEND · WEB · </textPath></text>
+              <text><textPath href="#badge-circle" data-i18n="hero.badge">CODE · DATA · AI · BACKEND · DESKTOP · WEB · </textPath></text>
             </svg>
             <span class="badge-star">✦</span>
           </div>
@@ -155,30 +163,27 @@
 
         <div class="hero-right" data-speed="-0.04">
           <h2 class="hero-name" data-reveal="up" style="--d:3"><span>Samuel</span><span>Licht</span></h2>
-          <p class="hero-role" data-reveal="up" style="--d:4">Estudiante de Ingeniería de Sistemas</p>
-          <p class="hero-lead" data-reveal="up" style="--d:5">
-            Me interesa el desarrollo web, el backend, la inteligencia artificial
-            y el análisis de datos, y crear soluciones digitales que funcionen de verdad.
-          </p>
+          <p class="hero-role" data-reveal="up" style="--d:4" data-i18n="hero.role">Full Stack Developer</p>
+          <p class="hero-lead" data-reveal="up" style="--d:5" data-i18n="hero.lead">Systems Engineering student focused on full stack development, artificial intelligence and desktop applications. I build solutions that combine local processing, backend architectures, interactive visualization and automation.</p>
           <dl class="hero-stats" data-reveal="up" style="--d:6">
-            <div><dt><b data-count="5">0</b></dt><dd>Cursos AWS completados</dd></div>
-            <div><dt><b data-count="4">0</b></dt><dd>Áreas de estudio</dd></div>
-            <div><dt><b data-count="18">0</b></dt><dd>Herramientas en mi stack</dd></div>
+            <div><dt><b data-count="5">0</b></dt><dd data-i18n="hero.statAws">AWS courses completed</dd></div>
+            <div><dt><b data-count="4">0</b></dt><dd data-i18n="hero.statAreas">Areas of study</dd></div>
+            <div><dt><b data-count="35">0</b></dt><dd data-i18n="hero.statTools">Tools in my stack</dd></div>
           </dl>
           <div class="hero-actions" data-reveal="up" style="--d:7">
-            <a href="#contacto" class="btn btn-primary" data-magnetic>Contáctame <span aria-hidden="true">→</span></a>
-            <a href="assets/docs/Samuel_Rodolfo_Diaz_Licht_CV.pdf" download class="btn btn-ghost" data-magnetic>Descargar CV</a>
+            <a href="#contacto" class="btn btn-primary" data-magnetic data-i18n="contactme">Contact me <span aria-hidden="true">→</span></a>
+            <a href="assets/docs/Samuel_Rodolfo_Diaz_Licht_CV.pdf" download class="btn btn-ghost" data-magnetic data-i18n="cv">Download CV</a>
           </div>
         </div>
       </div>
 
-      <a href="#que-hago" class="scroll-cue" aria-label="Bajar a la siguiente sección"><span>Scroll</span><i></i></a>
+      <a href="#que-hago" class="scroll-cue" aria-label="Go to the next section" data-i18n-attr="aria-label:hero.scroll"><span>Scroll</span><i></i></a>
     </section>
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Java</span><b>✦</b><span>Spring Boot</span><b>✦</b><span>JavaScript</span><b>✦</b><span>Python</span><b>✦</b><span>Node.js</span><b>✦</b><span>MongoDB</span><b>✦</b><span>PostgreSQL</span><b>✦</b><span>RAG</span><b>✦</b>
-        <span>Java</span><b>✦</b><span>Spring Boot</span><b>✦</b><span>JavaScript</span><b>✦</b><span>Python</span><b>✦</b><span>Node.js</span><b>✦</b><span>MongoDB</span><b>✦</b><span>PostgreSQL</span><b>✦</b><span>RAG</span><b>✦</b>
+        <span>Java</span><b>✦</b><span>Spring Boot</span><b>✦</b><span>TypeScript</span><b>✦</b><span>React</span><b>✦</b><span>Python</span><b>✦</b><span>Rust</span><b>✦</b><span>Tauri</span><b>✦</b><span>Node.js</span><b>✦</b><span>PostgreSQL</span><b>✦</b><span>RAG</span><b>✦</b>
+        <span>Java</span><b>✦</b><span>Spring Boot</span><b>✦</b><span>TypeScript</span><b>✦</b><span>React</span><b>✦</b><span>Python</span><b>✦</b><span>Rust</span><b>✦</b><span>Tauri</span><b>✦</b><span>Node.js</span><b>✦</b><span>PostgreSQL</span><b>✦</b><span>RAG</span><b>✦</b>
       </div>
     </div>
 
@@ -187,33 +192,33 @@
       <div class="wrap panel">
         <header class="section-head">
           <span class="section-num" aria-hidden="true">01</span>
-          <h2 data-split>Qué hago</h2>
-          <p data-reveal="up">Las áreas en las que estoy creciendo como desarrollador y estudiante de Ingeniería de Sistemas.</p>
+          <h2 data-split data-i18n="what.title">What I do</h2>
+          <p data-reveal="up" data-i18n="what.lead">The areas where I'm growing as a developer and Systems Engineering student.</p>
         </header>
         <div class="services" data-stagger>
           <article class="service" data-tilt data-spot>
             <svg class="service-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="3"/><path d="M5 17h38M11 13h2M16 13h2M19 26l-5 4 5 4M29 26l5 4-5 4M26 24l-4 12"/></svg>
-            <h3>Desarrollo web</h3>
-            <p>Interfaces modernas con HTML, CSS y JavaScript, enfocadas en diseño responsive y buena experiencia de usuario.</p>
-            <span class="service-tag">HTML · CSS · JS</span>
+            <h3 data-i18n="webdev">Web development</h3>
+            <p data-i18n="svc.web">Interfaces with React, TypeScript and JavaScript: responsive design, interactive 3D visualization with three.js and a good user experience.</p>
+            <span class="service-tag">React · TS · three.js</span>
           </article>
           <article class="service" data-tilt data-spot>
             <svg class="service-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="10" rx="2"/><rect x="8" y="19" width="32" height="10" rx="2"/><rect x="8" y="32" width="32" height="10" rx="2"/><path d="M14 11h2M14 24h2M14 37h2M30 11h4M30 24h4M30 37h4"/></svg>
             <h3>Backend</h3>
-            <p>APIs REST con Java y Spring Boot, y Node.js con Express. Autenticación JWT, Spring Security y bases de datos.</p>
+            <p data-i18n="svc.back">REST APIs with Java and Spring Boot, Node.js with Express and Python with FastAPI. Authentication with JWT and OAuth2, Spring Security and SQL and NoSQL databases.</p>
             <span class="service-tag">Java · Spring · Node</span>
           </article>
           <article class="service" data-tilt data-spot>
-            <svg class="service-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42h36M10 36V24M18 36V14M26 36V20M34 36V8"/><circle cx="10" cy="20" r="2"/><circle cx="18" cy="10" r="2"/><circle cx="26" cy="16" r="2"/><circle cx="34" cy="5" r="2"/></svg>
-            <h3>Análisis de datos</h3>
-            <p>Python para procesar información, generar reportes, visualizar datos y automatizar tareas.</p>
-            <span class="service-tag">Python · Pandas</span>
+            <svg class="service-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="7" width="38" height="27" rx="3"/><path d="M18 42h12M24 34v8M12 16l5 5-5 5M21 26h8"/></svg>
+            <h3 data-i18n="svc.deskT">Desktop apps</h3>
+            <p data-i18n="svc.desk">Windows apps built with Tauri and Rust, a React interface and local processing, without depending on the cloud.</p>
+            <span class="service-tag">Tauri · Rust</span>
           </article>
           <article class="service" data-tilt data-spot>
             <svg class="service-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="7"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8M10 10l6 6M32 32l6 6M38 10l-6 6M16 32l-6 6"/></svg>
-            <h3>Inteligencia artificial</h3>
-            <p>Chatbots con arquitectura RAG, embeddings semánticos, indexado vectorial con FAISS y modelos de lenguaje.</p>
-            <span class="service-tag">RAG · FAISS</span>
+            <h3 data-i18n="svc.aiT">AI &amp; data</h3>
+            <p data-i18n="svc.ai">RAG chatbots with FAISS, assistants with language and voice models that run locally, and Python to analyze data and automate tasks.</p>
+            <span class="service-tag">RAG · Ollama · Python</span>
           </article>
         </div>
       </div>
@@ -224,30 +229,30 @@
       <div class="wrap panel process-panel">
         <header class="section-head">
           <span class="section-num" aria-hidden="true">02</span>
-          <h2 data-split>Mi proceso</h2>
-          <p data-reveal="up">Cómo llevo una idea desde el problema hasta algo desplegado y funcionando.</p>
+          <h2 data-split data-i18n="process.title">My process</h2>
+          <p data-reveal="up" data-i18n="process.lead">How I take an idea from the problem to something deployed and working.</p>
         </header>
         <ol class="process" data-process>
           <li class="process-line" aria-hidden="true"><i></i></li>
           <li class="step" data-reveal="left">
             <span class="step-num">01</span>
-            <div><h3>Entender</h3><p>Qué problema hay que resolver, para quién y con qué requisitos.</p></div>
+            <div><h3 data-i18n="process.s1">Understand</h3><p data-i18n="process.s1p">What problem needs solving, for whom and with what requirements.</p></div>
           </li>
           <li class="step" data-reveal="left">
             <span class="step-num">02</span>
-            <div><h3>Diseñar</h3><p>Modelo los datos, defino la arquitectura y la interfaz antes de escribir código.</p></div>
+            <div><h3 data-i18n="process.s2">Design</h3><p data-i18n="process.s2p">I model the data and define the architecture and the interface before writing code.</p></div>
           </li>
           <li class="step" data-reveal="left">
             <span class="step-num">03</span>
-            <div><h3>Construir</h3><p>Desarrollo por partes con Git, avanzando en entregas pequeñas.</p></div>
+            <div><h3 data-i18n="process.s3">Build</h3><p data-i18n="process.s3p">I build it piece by piece with Git, moving forward in small increments.</p></div>
           </li>
           <li class="step" data-reveal="left">
             <span class="step-num">04</span>
-            <div><h3>Probar</h3><p>Reviso endpoints con Postman, corrijo errores y ajusto la experiencia.</p></div>
+            <div><h3 data-i18n="process.s4">Test</h3><p data-i18n="process.s4p">I write automated tests, check endpoints with Postman and fix bugs before publishing.</p></div>
           </li>
           <li class="step" data-reveal="left">
             <span class="step-num">05</span>
-            <div><h3>Desplegar</h3><p>Publico en Vercel o GitHub Pages y sigo iterando.</p></div>
+            <div><h3 data-i18n="process.s5">Deploy</h3><p data-i18n="process.s5p">I publish on Vercel, Render or GitHub Pages, or build the app installer, and keep iterating.</p></div>
           </li>
         </ol>
       </div>
@@ -258,8 +263,8 @@
       <div class="wrap panel">
         <header class="section-head">
           <span class="section-num" aria-hidden="true">03</span>
-          <h2 data-split>Proyectos</h2>
-          <p data-reveal="up">Proyectos que construí de principio a fin. El código de cada uno está abierto en GitHub.</p>
+          <h2 data-split data-i18n="projects.title">Projects</h2>
+          <p data-reveal="up" data-i18n="projects.lead">Projects I built from start to finish. The code for each one is open on GitHub.</p>
         </header>
         <div class="projects" data-stagger>
 
@@ -528,16 +533,16 @@
               <span class="project-index">01</span>
             </div>
             <div class="project-body">
-              <p class="project-kind">App de escritorio · IA local</p>
+              <p class="project-kind" data-i18n="nova.kind">Desktop app · Local AI</p>
               <h3>NOVA</h3>
-              <p class="project-pitch">Asistente personal para Windows 11 que funciona por voz y por texto, con toda la IA corriendo en el propio PC.</p>
-              <p>Se despierta al decir «Activación Nova», entiende con Whisper y responde con voz natural. Maneja agenda, recordatorios y Google Calendar, recuerda lo que le cuentas con búsqueda por significado, crea rutinas, mira la pantalla, resume PDF y documentos, dicta en cualquier app y controla ventanas, volumen, brillo y Spotify.</p>
-              <p>Cada acción pasa por herramientas validadas y las riesgosas piden permiso. Sin nube ni suscripciones: el modelo de lenguaje, el reconocimiento y la síntesis de voz son locales y gratuitos, y un modo juego libera la GPU cuando juegas.</p>
+              <p class="project-pitch" data-i18n="nova.pitch">Personal assistant for Windows 11 that works by voice and by text, with all the AI running on the PC itself.</p>
+              <p data-i18n="nova.p1">It wakes up when you say “Activación Nova”, understands you with Whisper and answers in a natural voice. It handles your schedule, reminders and Google Calendar, remembers what you tell it with meaning-based search, creates routines, reads the screen, summarizes PDFs and documents, types dictation into any app and controls windows, volume, brightness and Spotify.</p>
+              <p data-i18n="nova.p2">Every action goes through validated tools, and the risky ones ask for permission. No cloud and no subscriptions: the language model, speech recognition and speech synthesis are local and free, and a gaming mode frees up the GPU while you play.</p>
               <ul class="project-stack">
                 <li>Tauri 2</li><li>Rust</li><li>React</li><li>TypeScript</li><li>Python</li><li>FastAPI</li><li>Ollama</li><li>faster-whisper</li><li>SQLite</li>
               </ul>
               <div class="project-links">
-                <a href="https://github.com/samuelLicht/nova" target="_blank" rel="noopener" class="link-arrow">Repositorio <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/samuelLicht/nova" target="_blank" rel="noopener" class="link-arrow" data-i18n="repo">Repository <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </article>
@@ -557,16 +562,16 @@
               <span class="project-index">02</span>
             </div>
             <div class="project-body">
-              <p class="project-kind">App web · Full stack</p>
+              <p class="project-kind" data-i18n="atlas.kind">Web app · Full stack</p>
               <h3>Atlas</h3>
-              <p class="project-pitch">Planificador de viajes que empieza con un planeta 3D y baja hasta el mapa de la calle.</p>
-              <p>Arma itinerarios por días con rutas entre paradas, sugerencias con IA que solo usan lugares reales, inicio de sesión con Google y viajes para compartir. Desplegado en planes gratuitos.</p>
+              <p class="project-pitch" data-i18n="atlas.pitch">Travel planner that starts with a 3D planet and zooms down to the street map.</p>
+              <p data-i18n="atlas.p">Build day-by-day itineraries with routes between stops, AI suggestions that only use real places, Google sign-in and trips you can share. Deployed on free plans.</p>
               <ul class="project-stack">
                 <li>React</li><li>TypeScript</li><li>three.js</li><li>MapLibre</li><li>Spring Boot</li><li>PostgreSQL</li>
               </ul>
               <div class="project-links">
-                <a href="https://atlas-iota-bice.vercel.app/" target="_blank" rel="noopener" class="link-arrow">Ver demo <span aria-hidden="true">↗</span></a>
-                <a href="https://github.com/samuelLicht/atlas" target="_blank" rel="noopener" class="link-arrow">Repositorio <span aria-hidden="true">↗</span></a>
+                <a href="https://atlas-iota-bice.vercel.app/" target="_blank" rel="noopener" class="link-arrow" data-i18n="demo">View demo <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/samuelLicht/atlas" target="_blank" rel="noopener" class="link-arrow" data-i18n="repo">Repository <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </article>
@@ -586,15 +591,15 @@
               <span class="project-index">03</span>
             </div>
             <div class="project-body">
-              <p class="project-kind">App de escritorio</p>
+              <p class="project-kind" data-i18n="fret.kind">Desktop app</p>
               <h3>Fretlab</h3>
-              <p class="project-pitch">Mi laboratorio para aprender guitarra eléctrica, todo en una sola app.</p>
-              <p>Tablaturas con reproducción MIDI, metrónomo, afinador por micrófono, presets de amplificador, rutina de práctica, visualizador 3D que reacciona al sonido y un módulo de inglés. Funciona local, sin cuentas ni servidores.</p>
+              <p class="project-pitch" data-i18n="fret.pitch">My lab for learning electric guitar, all in one app.</p>
+              <p data-i18n="fret.p">Tabs with MIDI playback, a metronome, a microphone tuner, amp presets, a practice routine, a 3D visualizer that reacts to sound and an English module. It runs locally, with no accounts or servers.</p>
               <ul class="project-stack">
                 <li>Tauri 2</li><li>Rust</li><li>React</li><li>TypeScript</li><li>SQLite</li><li>three.js</li>
               </ul>
               <div class="project-links">
-                <a href="https://github.com/samuelLicht/fretlab" target="_blank" rel="noopener" class="link-arrow">Repositorio <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/samuelLicht/fretlab" target="_blank" rel="noopener" class="link-arrow" data-i18n="repo">Repository <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </article>
@@ -616,21 +621,21 @@
               <span class="project-index">04</span>
             </div>
             <div class="project-body">
-              <p class="project-kind">Inteligencia artificial</p>
-              <h3>Chatbot RAG</h3>
-              <p class="project-pitch">Chatbot que responde solo con lo que dicen sus documentos.</p>
-              <p>Arquitectura RAG para Latinoamérica Comparte: búsqueda semántica con FAISS y embeddings multilingües, reordenamiento de resultados, generación con Qwen y una verificación que descarta frases sin respaldo en las fuentes. Empezó como proyecto de equipo en la universidad.</p>
+              <p class="project-kind" data-i18n="ai">Artificial intelligence</p>
+              <h3 data-i18n="rag.title">RAG Chatbot</h3>
+              <p class="project-pitch" data-i18n="rag.pitch">Chatbot that answers only with what its documents say.</p>
+              <p data-i18n="rag.p">RAG architecture for Latinoamérica Comparte: semantic search with FAISS and multilingual embeddings, result reranking, generation with Qwen and a check that drops any sentence the sources don't back up. It started as a team project at university.</p>
               <ul class="project-stack">
                 <li>Python</li><li>Flask</li><li>FAISS</li><li>Sentence Transformers</li><li>Transformers</li>
               </ul>
               <div class="project-links">
-                <a href="https://github.com/samuelLicht/rag-chatbot" target="_blank" rel="noopener" class="link-arrow">Repositorio <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/samuelLicht/rag-chatbot" target="_blank" rel="noopener" class="link-arrow" data-i18n="repo">Repository <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </article>
 
         </div>
-        <a href="https://github.com/samuelLicht" target="_blank" rel="noopener" class="link-arrow projects-more" data-reveal="up">Ver más en mi GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/samuelLicht" target="_blank" rel="noopener" class="link-arrow projects-more" data-reveal="up" data-i18n="projects.more">See more on my GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -639,7 +644,7 @@
       <div class="wrap panel about">
         <header class="section-head">
           <span class="section-num" aria-hidden="true">04</span>
-          <h2 data-split>Sobre mí</h2>
+          <h2 data-split data-i18n="about.title">About me</h2>
         </header>
         <div class="about-grid">
           <figure class="about-photo" data-reveal="photo" data-tilt>
@@ -647,24 +652,18 @@
             <figcaption>Tunja, Colombia</figcaption>
           </figure>
           <div class="about-copy">
-            <p class="about-statement" data-scrub-words>
-              Me gusta crear <em>proyectos funcionales</em>, mejorar interfaces,
-              aprender nuevas tecnologías y construir aplicaciones que resuelvan problemas reales.
-            </p>
-            <p class="about-body" data-reveal="up">
-              Este portafolio es el espacio donde voy documentando mi progreso como desarrollador,
-              desde proyectos frontend hasta APIs REST, sistemas fullstack e inteligencia artificial.
-            </p>
+            <p class="about-statement" data-scrub-words data-i18n="about.statement">I like creating <em>working projects</em>, improving interfaces, learning new technologies and building applications that solve real problems.</p>
+            <p class="about-body" data-reveal="up" data-i18n="about.body">This portfolio is where I document my progress as a developer, from web interfaces to REST APIs, full stack systems, desktop applications and artificial intelligence.</p>
             <ul class="about-points" data-stagger>
-              <li>Proyectos funcionales</li>
-              <li>Interfaces cuidadas</li>
-              <li>Aprendizaje constante</li>
-              <li>Problemas reales</li>
+              <li data-i18n="about.p1">Working projects</li>
+              <li data-i18n="about.p2">Polished interfaces</li>
+              <li data-i18n="about.p3">Constant learning</li>
+              <li data-i18n="about.p4">Real problems</li>
             </ul>
             <dl class="about-facts" data-stagger>
-              <div><dt>Formación</dt><dd>Ingeniería de Sistemas · Universidad Santo Tomás</dd></div>
-              <div><dt>Aprendiendo ahora</dt><dd>Node.js, Spring Security, WebSockets, RAG y Flutter</dd></div>
-              <div><dt>Idiomas</dt><dd>Español nativo · Inglés técnico</dd></div>
+              <div><dt data-i18n="about.edu">Education</dt><dd data-i18n="about.eduVal">Systems Engineering · Universidad Santo Tomás</dd></div>
+              <div><dt data-i18n="about.learning">Learning now</dt><dd data-i18n="about.learningVal">Rust, Tauri, local AI models and Flutter</dd></div>
+              <div><dt data-i18n="about.langs">Languages</dt><dd data-i18n="about.langsVal">Native Spanish · Technical English</dd></div>
             </dl>
           </div>
         </div>
@@ -676,8 +675,8 @@
       <div class="wrap panel">
         <header class="section-head">
           <span class="section-num" aria-hidden="true">05</span>
-          <h2 data-split>Formación en AWS</h2>
-          <p data-reveal="up">Cinco cursos completados en la plataforma de formación de AWS, de mayo a octubre de 2026: nube, análisis de datos y cómputo.</p>
+          <h2 data-split data-i18n="aws.title">AWS Training</h2>
+          <p data-reveal="up" data-i18n="aws.lead">Five courses completed on the AWS training platform between May and October 2026: cloud, data analytics and compute.</p>
         </header>
         <div class="aws-block" data-reveal="up" data-spot>
           <div class="aws-block-head">
@@ -686,49 +685,49 @@
           </div>
           <ol class="certs" data-stagger>
           <li class="cert">
-            <time datetime="2026-05-27">27 may 2026</time>
+            <time datetime="2026-05-27" data-i18n="aws.d1">May 27, 2026</time>
             <div class="cert-main">
               <h3>AWS Cloud Practitioner Essentials</h3>
-              <p>Fundamentos de la nube AWS: servicios principales, seguridad, arquitectura, precios y soporte.</p>
+              <p data-i18n="aws.c1">AWS cloud fundamentals: core services, security, architecture, pricing and support.</p>
             </div>
-            <span class="cert-tag">Curso completado</span>
-            <a href="assets/docs/AWS_Cloud_Practitioner_Essentials_ESP_LATAM.pdf" target="_blank" rel="noopener" class="link-arrow">Ver constancia <span aria-hidden="true">↗</span></a>
+            <span class="cert-tag" data-i18n="aws.tag">Course completed</span>
+            <a href="assets/docs/AWS_Cloud_Practitioner_Essentials_ESP_LATAM.pdf" target="_blank" rel="noopener" class="link-arrow" data-i18n="aws.view">View completion record <span aria-hidden="true">↗</span></a>
           </li>
           <li class="cert">
-            <time datetime="2026-06-04">4 jun 2026</time>
+            <time datetime="2026-06-04" data-i18n="aws.d2">Jun 4, 2026</time>
             <div class="cert-main">
-              <h3>Fundamentals of Analytics on AWS – Parte 1</h3>
-              <p>Las 5 V de los macrodatos y los servicios de AWS que las resuelven: S3, Redshift, Glue, Kinesis, Athena y más.</p>
+              <h3 data-i18n="aws.t2">Fundamentals of Analytics on AWS – Part 1</h3>
+              <p data-i18n="aws.c2">The 5 Vs of big data and the AWS services that handle them: S3, Redshift, Glue, Kinesis, Athena and more.</p>
             </div>
-            <span class="cert-tag">Curso completado</span>
-            <a href="assets/docs/Aspectos_basico_del_analisis_en_AWS_Parte_1.pdf" target="_blank" rel="noopener" class="link-arrow">Ver constancia <span aria-hidden="true">↗</span></a>
+            <span class="cert-tag" data-i18n="aws.tag">Course completed</span>
+            <a href="assets/docs/Aspectos_basico_del_analisis_en_AWS_Parte_1.pdf" target="_blank" rel="noopener" class="link-arrow" data-i18n="aws.view">View completion record <span aria-hidden="true">↗</span></a>
           </li>
           <li class="cert">
-            <time datetime="2026-10-08">8 oct 2026</time>
-            <div class="cert-main">
-              <h3>Fundamentals of Analytics on AWS – Parte 2</h3>
-              <p>Arquitecturas de datos en AWS: lagos de datos, almacenes de datos y arquitectura moderna de datos.</p>
-            </div>
-            <span class="cert-tag">Curso completado</span>
-            <a href="assets/docs/AWS_Fundamentals_of_Analytics_Parte_2.pdf" target="_blank" rel="noopener" class="link-arrow">Ver constancia <span aria-hidden="true">↗</span></a>
-          </li>
-          <li class="cert">
-            <time datetime="2026-10-06">6 oct 2026</time>
+            <time datetime="2026-10-06" data-i18n="aws.d4">Oct 6, 2026</time>
             <div class="cert-main">
               <h3>AWS Glue Getting Started</h3>
-              <p>Primeros pasos con AWS Glue: catálogo de datos, rastreadores y trabajos ETL.</p>
+              <p data-i18n="aws.c4">Getting started with AWS Glue: Data Catalog, crawlers and ETL jobs.</p>
             </div>
-            <span class="cert-tag">Curso completado</span>
-            <a href="assets/docs/AWS_Glue_Getting_Started.pdf" target="_blank" rel="noopener" class="link-arrow">Ver constancia <span aria-hidden="true">↗</span></a>
+            <span class="cert-tag" data-i18n="aws.tag">Course completed</span>
+            <a href="assets/docs/AWS_Glue_Getting_Started.pdf" target="_blank" rel="noopener" class="link-arrow" data-i18n="aws.view">View completion record <span aria-hidden="true">↗</span></a>
           </li>
           <li class="cert">
-            <time datetime="2026-10-06">6 oct 2026</time>
+            <time datetime="2026-10-06" data-i18n="aws.d4">Oct 6, 2026</time>
             <div class="cert-main">
               <h3>AWS Compute Services Overview</h3>
-              <p>Los servicios de cómputo de AWS: instancias EC2, contenedores y funciones sin servidor con Lambda.</p>
+              <p data-i18n="aws.c5">AWS compute services: EC2 instances, containers and serverless functions with Lambda.</p>
             </div>
-            <span class="cert-tag">Curso completado</span>
-            <a href="assets/docs/AWS_Compute_Services_Overview.pdf" target="_blank" rel="noopener" class="link-arrow">Ver constancia <span aria-hidden="true">↗</span></a>
+            <span class="cert-tag" data-i18n="aws.tag">Course completed</span>
+            <a href="assets/docs/AWS_Compute_Services_Overview.pdf" target="_blank" rel="noopener" class="link-arrow" data-i18n="aws.view">View completion record <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert">
+            <time datetime="2026-10-08" data-i18n="aws.d3">Oct 8, 2026</time>
+            <div class="cert-main">
+              <h3 data-i18n="aws.t3">Fundamentals of Analytics on AWS – Part 2</h3>
+              <p data-i18n="aws.c3">Data architectures on AWS: data lakes, data warehouses and modern data architecture.</p>
+            </div>
+            <span class="cert-tag" data-i18n="aws.tag">Course completed</span>
+            <a href="assets/docs/AWS_Fundamentals_of_Analytics_Parte_2.pdf" target="_blank" rel="noopener" class="link-arrow" data-i18n="aws.view">View completion record <span aria-hidden="true">↗</span></a>
           </li>
           </ol>
         </div>
@@ -740,33 +739,52 @@
       <div class="wrap panel">
         <header class="section-head">
           <span class="section-num" aria-hidden="true">06</span>
-          <h2 data-split>Herramientas</h2>
-          <p data-reveal="up">Lenguajes, frameworks y herramientas con las que trabajo.</p>
+          <h2 data-split data-i18n="stack.title">Tools</h2>
+          <p data-reveal="up" data-i18n="stack.lead">Languages, frameworks and tools I work with.</p>
         </header>
         <div class="stack" data-stack>
-          <div class="stack-filters" role="tablist" aria-label="Filtrar tecnologías">
-            <button type="button" role="tab" aria-selected="true" data-filter="all">Todo</button>
+          <div class="stack-filters" role="tablist" aria-label="Filter technologies" data-i18n-attr="aria-label:stack.filter">
+            <button type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="stack.all">All</button>
             <button type="button" role="tab" aria-selected="false" data-filter="front">Frontend</button>
             <button type="button" role="tab" aria-selected="false" data-filter="back">Backend</button>
-            <button type="button" role="tab" aria-selected="false" data-filter="db">Bases de datos</button>
-            <button type="button" role="tab" aria-selected="false" data-filter="tools">Herramientas</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="desktop" data-i18n="stack.desktop">Desktop</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="ai" data-i18n="stack.ai">AI</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="db" data-i18n="stack.db">Databases</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="tools" data-i18n="stack.title">Tools</button>
           </div>
           <ul class="tools" data-stagger>
             <li data-cat="front" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#html5"></use></svg><span>HTML</span></li>
             <li data-cat="front" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#css3"></use></svg><span>CSS</span></li>
             <li data-cat="front" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#javascript"></use></svg><span>JavaScript</span></li>
+            <li data-cat="front" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#typescript"></use></svg><span>TypeScript</span></li>
+            <li data-cat="front" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#react"></use></svg><span>React</span></li>
+            <li data-cat="front" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#threejs"></use></svg><span>Three.js</span></li>
+            <li data-cat="front" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#tailwindcss"></use></svg><span>Tailwind CSS</span></li>
+            <li data-cat="front" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#vite"></use></svg><span>Vite</span></li>
             <li data-cat="back" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#java"></use></svg><span>Java</span></li>
             <li data-cat="back" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#spring"></use></svg><span>Spring Boot</span></li>
             <li data-cat="back" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#nodejs"></use></svg><span>Node.js</span></li>
             <li data-cat="back" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#express"></use></svg><span>Express</span></li>
-            <li data-cat="back" data-tilt><i class="tool-glyph">JWT</i><span>JWT</span></li>
+            <li data-cat="back" data-tilt><i class="tool-glyph" aria-hidden="true">JWT</i><span>JWT</span></li>
             <li data-cat="back" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#socketio"></use></svg><span>Socket.io</span></li>
             <li data-cat="back" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#python"></use></svg><span>Python</span></li>
+            <li data-cat="back" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#fastapi"></use></svg><span>FastAPI</span></li>
+            <li data-cat="back" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#flask"></use></svg><span>Flask</span></li>
+            <li data-cat="desktop" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#tauri"></use></svg><span>Tauri</span></li>
+            <li data-cat="desktop" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#rust"></use></svg><span>Rust</span></li>
+            <li data-cat="ai" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#ollama"></use></svg><span>Ollama</span></li>
+            <li data-cat="ai" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pytorch"></use></svg><span>PyTorch</span></li>
+            <li data-cat="ai" data-tilt><i class="tool-glyph" aria-hidden="true">FAISS</i><span>FAISS</span></li>
             <li data-cat="db" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mysql"></use></svg><span>MySQL</span></li>
             <li data-cat="db" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#postgresql"></use></svg><span>PostgreSQL</span></li>
             <li data-cat="db" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mongodb"></use></svg><span>MongoDB</span></li>
+            <li data-cat="db" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sqlite"></use></svg><span>SQLite</span></li>
+            <li data-cat="db" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#supabase"></use></svg><span>Supabase</span></li>
             <li data-cat="tools" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#git"></use></svg><span>Git</span></li>
             <li data-cat="tools" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"></use></svg><span>GitHub</span></li>
+            <li data-cat="tools" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#githubactions"></use></svg><span>GitHub Actions</span></li>
+            <li data-cat="tools" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#docker"></use></svg><span>Docker</span></li>
+            <li data-cat="tools" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#vercel"></use></svg><span>Vercel</span></li>
             <li data-cat="tools" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#postman"></use></svg><span>Postman</span></li>
             <li data-cat="tools" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#vscode"></use></svg><span>VS Code</span></li>
             <li data-cat="tools" data-tilt><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#intellij"></use></svg><span>IntelliJ</span></li>
@@ -780,24 +798,24 @@
       <div class="wrap panel contact-panel">
         <div class="contact-copy">
           <span class="section-num" aria-hidden="true">07</span>
-          <h2 data-split>Construyamos algo juntos</h2>
-          <p data-reveal="up">¿Tienes una idea, una práctica o un proyecto en mente? Puedes ver mis avances en GitHub o descargar mi hoja de vida.</p>
+          <h2 data-split data-i18n="contact.title">Let's build something together</h2>
+          <p data-reveal="up" data-i18n="contact.lead">Have an idea, a job opportunity or a project in mind? You can follow my progress on GitHub or download my CV.</p>
           <div class="hero-actions" data-reveal="up">
             <a href="https://github.com/samuelLicht" target="_blank" rel="noopener" class="btn btn-primary" data-magnetic>
-              <svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"></use></svg> Ir a GitHub
+              <svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"></use></svg> <span data-i18n="contact.github">Go to GitHub</span>
             </a>
-            <a href="assets/docs/Samuel_Rodolfo_Diaz_Licht_CV.pdf" download class="btn btn-ghost" data-magnetic>Descargar CV</a>
+            <a href="assets/docs/Samuel_Rodolfo_Diaz_Licht_CV.pdf" download class="btn btn-ghost" data-magnetic data-i18n="cv">Download CV</a>
           </div>
         </div>
 
         <div class="contact-qr" data-reveal="scale">
-          <p class="qr-title">Escanea y conecta</p>
+          <p class="qr-title" data-i18n="contact.qr">Scan and connect</p>
           <div class="qr-box" data-qr="https://github.com/samuelLicht" aria-hidden="true"></div>
           <p class="qr-label">GitHub · samuelLicht</p>
         </div>
 
         <div class="contact-sign" data-reveal="up">
-          <p class="sign-lines"><span>Aprendiendo.</span><span>Construyendo.</span><span>Creando.</span></p>
+          <p class="sign-lines"><span data-i18n="contact.l1">Learning.</span><span data-i18n="contact.l2">Building.</span><span data-i18n="contact.l3">Creating.</span></p>
           <p class="signature" aria-hidden="true">Samuel Licht</p>
         </div>
       </div>
@@ -807,15 +825,16 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <a href="#inicio" class="nav-brand" aria-label="Samuel Licht, volver al inicio">
+      <a href="#inicio" class="nav-brand" aria-label="Samuel Licht, back to the top" data-i18n-attr="aria-label:footer.brand">
         <span class="mono" aria-hidden="true">SL</span>
         <span>Samuel Licht</span>
       </a>
       <p class="footer-copy">© 2026 Samuel Licht · Tunja, Colombia</p>
-      <a href="#inicio" class="to-top-link">Volver arriba ↑</a>
+      <a href="#inicio" class="to-top-link" data-i18n="footer.top">Back to top ↑</a>
     </div>
   </footer>
 
+  <script src="js/i18n.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

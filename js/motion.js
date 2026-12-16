@@ -36,53 +36,67 @@ function splitChars(el, charClass) {
   });
 }
 
+/* Título gigante del hero, letra por letra */
+function splitHeroWord(word) {
+  const text = word.textContent.trim();
+  word.textContent = "";
+  [...text].forEach((ch, i) => {
+    const s = document.createElement("span");
+    s.className = "ch";
+    s.style.setProperty("--ci", i);
+    s.textContent = ch;
+    word.appendChild(s);
+  });
+  if (finePointer && !reduceMotion) {
+    word.parentElement.style.pointerEvents = "auto";
+    word.querySelectorAll(".ch").forEach((c) => {
+      c.addEventListener("pointerenter", () => {
+        c.classList.add("is-hot");
+        c.animate(
+          [{ transform: "none" }, { transform: "translateY(-6%) scaleY(1.08)" }, { transform: "none" }],
+          { duration: 600, easing: "cubic-bezier(.16,1,.3,1)" }
+        );
+        setTimeout(() => c.classList.remove("is-hot"), 700);
+      });
+    });
+  }
+}
+
+/* Palabras que se iluminan al hacer scroll */
+function splitScrub(el) {
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach((node) => {
+    const frag = document.createDocumentFragment();
+    node.textContent.split(/(\s+)/).forEach((part) => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+      const s = document.createElement("span");
+      s.className = "scrub-word";
+      s.textContent = part;
+      frag.appendChild(s);
+    });
+    node.replaceWith(frag);
+  });
+}
+
 export function initSplits() {
   document.querySelectorAll("[data-split]").forEach((el) => splitChars(el, "split-char"));
-
-  // Título gigante del hero
   const word = document.querySelector("[data-hero-word]");
-  if (word) {
-    const text = word.textContent.trim();
-    word.textContent = "";
-    [...text].forEach((ch, i) => {
-      const s = document.createElement("span");
-      s.className = "ch";
-      s.style.setProperty("--ci", i);
-      s.textContent = ch;
-      word.appendChild(s);
-    });
-    if (finePointer && !reduceMotion) {
-      word.parentElement.style.pointerEvents = "auto";
-      word.querySelectorAll(".ch").forEach((c) => {
-        c.addEventListener("pointerenter", () => {
-          c.classList.add("is-hot");
-          c.animate(
-            [{ transform: "none" }, { transform: "translateY(-6%) scaleY(1.08)" }, { transform: "none" }],
-            { duration: 600, easing: "cubic-bezier(.16,1,.3,1)" }
-          );
-          setTimeout(() => c.classList.remove("is-hot"), 700);
-        });
-      });
-    }
-  }
+  if (word) splitHeroWord(word);
+  document.querySelectorAll("[data-scrub-words]").forEach(splitScrub);
 
-  // Palabras que se iluminan al hacer scroll
-  document.querySelectorAll("[data-scrub-words]").forEach((el) => {
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    const nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach((node) => {
-      const frag = document.createDocumentFragment();
-      node.textContent.split(/(\s+)/).forEach((part) => {
-        if (!part) return;
-        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-        const s = document.createElement("span");
-        s.className = "scrub-word";
-        s.textContent = part;
-        frag.appendChild(s);
-      });
-      node.replaceWith(frag);
+  // Al cambiar de idioma los textos llegan sin partir: se vuelven a partir
+  document.addEventListener("sl:lang", () => {
+    document.querySelectorAll("[data-split]").forEach((el) => {
+      if (!el.querySelector(".split-word")) splitChars(el, "split-char");
     });
+    if (word && !word.querySelector(".ch")) splitHeroWord(word);
+    document.querySelectorAll("[data-scrub-words]").forEach((el) => {
+      if (!el.querySelector(".scrub-word")) splitScrub(el);
+    });
+    document.dispatchEvent(new CustomEvent("sl:resplit"));
   });
 }
 
@@ -153,7 +167,7 @@ export function initScrollEffects() {
   const progress = document.querySelector(".scroll-progress");
   const hero = document.querySelector("[data-hero]");
   const speedEls = [...document.querySelectorAll("[data-speed]")];
-  const scrubs = [...document.querySelectorAll("[data-scrub-words]")].map((el) => ({
+  let scrubs = [...document.querySelectorAll("[data-scrub-words]")].map((el) => ({
     el,
     words: [...el.querySelectorAll(".scrub-word")],
     lit: -1,
@@ -220,6 +234,12 @@ export function initScrollEffects() {
   }, { passive: true });
   window.addEventListener("resize", () => { measure(); update(); });
   window.addEventListener("load", measure);
+  // Otro idioma cambia las palabras y el alto de la página
+  document.addEventListener("sl:resplit", () => {
+    scrubs = scrubs.map((s) => ({ el: s.el, words: [...s.el.querySelectorAll(".scrub-word")], lit: -1 }));
+    measure();
+    update();
+  });
   measure();
   update();
 }
@@ -285,9 +305,10 @@ export function initNav() {
   });
 
   // Menú móvil
+  const label = (key) => window.slI18n?.t(key) || (key === "nav.close" ? "Close menu" : "Open menu");
   const setMenu = (open) => {
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    toggle.setAttribute("aria-label", label(open ? "nav.close" : "nav.open"));
     panel.classList.toggle("is-open", open);
     root.classList.toggle("scroll-locked", open);
     root.classList.toggle("menu-open", open);
@@ -298,7 +319,12 @@ export function initNav() {
     if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") { setMenu(false); toggle.focus(); }
   });
   window.matchMedia("(min-width: 1081px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
-  window.addEventListener("resize", () => moveIndicator(links.find((a) => a.hasAttribute("aria-current"))));
+  const refreshIndicator = () => moveIndicator(links.find((a) => a.hasAttribute("aria-current")));
+  window.addEventListener("resize", refreshIndicator);
+  document.addEventListener("sl:lang", () => {
+    toggle.setAttribute("aria-label", label(toggle.getAttribute("aria-expanded") === "true" ? "nav.close" : "nav.open"));
+    requestAnimationFrame(refreshIndicator);
+  });
 }
 
 /* ---------- Puntero: cursor, inclinación, imán y luz ---------- */
