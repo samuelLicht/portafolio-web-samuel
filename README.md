@@ -37,7 +37,7 @@ Su objetivo es presentar mi perfil, mi ruta de aprendizaje, mi formación en AWS
 - Inicio
 - Qué hago
 - Mi proceso
-- Proyectos: Atlas, Fretlab y Chatbot RAG
+- Proyectos: NOVA, Atlas, Fretlab y Chatbot RAG
 - Sobre mí
 - Formación en AWS
 - Herramientas
@@ -129,6 +129,7 @@ o abrir la carpeta en VS Code y usar la extensión Live Server.
 - Se agregaron los proyectos Atlas, Fretlab y Chatbot RAG con enlace a sus repositorios.
 - Se mejoró el rendimiento: los iconos pasaron de una fuente de 1,2 MB a un sprite SVG de 27 KB, la escena 3D usa la versión minificada de three.js y carga después de la página, el loader y las animaciones son más rápidos y el scroll hace menos trabajo por cuadro.
 - Se cambió la sección de certificaciones por un bloque "Formación en AWS" con los cinco cursos completados y el enlace a cada constancia.
+- Se agregó NOVA, mi asistente de escritorio con IA local, como proyecto destacado al inicio de la sección de proyectos.
 
 ## Autor
 

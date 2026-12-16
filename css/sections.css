@@ -676,6 +676,39 @@
 .pc-pin { fill: var(--red-bright); }
 .pc-hotline { stroke: var(--red-bright); stroke-width: 1.4; }
 .pc-check { stroke: var(--red-bright); stroke-width: 2.2; }
+.pc-spark { fill: var(--cream); opacity: 0.3; }
+
+.pc-sphere {
+  transform-origin: 160px 88px;
+  transition: transform 1.2s var(--ease-out);
+}
+
+.project:hover .pc-sphere {
+  transform: rotate(18deg);
+}
+
+/* Proyecto destacado: ocupa toda la fila con la portada al lado */
+.project-featured {
+  grid-column: 1 / -1;
+  grid-template-rows: none;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+}
+
+.project-featured .project-cover {
+  aspect-ratio: auto;
+  min-height: 340px;
+  border-bottom: 0;
+  border-right: 1px solid var(--border);
+}
+
+.project-featured .project-body {
+  justify-content: center;
+  padding: clamp(1.6rem, 3vw, 2.6rem);
+}
+
+.project-featured h3 {
+  font-size: clamp(2.2rem, 3.6vw, 3.2rem);
+}
 
 .project-index {
   position: absolute;
@@ -755,6 +788,24 @@
 
 @media (max-width: 1080px) {
   .projects { grid-template-columns: repeat(2, 1fr); }
+
+  .project-featured {
+    grid-column: auto;
+    grid-template-columns: none;
+    grid-template-rows: auto 1fr;
+  }
+
+  .project-featured .project-cover {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .project-featured .project-body {
+    justify-content: flex-start;
+    padding: 1.4rem 1.5rem 1.5rem;
+  }
 }
 
 @media (max-width: 700px) {

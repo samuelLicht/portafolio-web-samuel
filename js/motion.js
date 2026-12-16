@@ -338,7 +338,7 @@ export function initPointer() {
   const tiltResets = [];
   window.addEventListener("scroll", () => tiltResets.forEach((fn) => fn()), { passive: true });
   document.querySelectorAll("[data-tilt]").forEach((el) => {
-    const max = el.matches(".tools li") ? 14 : 8;
+    const max = el.matches(".tools li") ? 14 : el.matches(".project-featured") ? 3 : 8;
     let rect = null, px = 0, py = 0, queued = false;
     tiltResets.push(() => { rect = null; });
     const apply = () => {
