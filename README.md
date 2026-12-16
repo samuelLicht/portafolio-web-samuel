@@ -10,7 +10,7 @@ Este es mi portafolio web personal, creado para mostrar mis proyectos, habilidad
 
 El proyecto es una página web personal estática desarrollada con HTML, CSS y JavaScript, sin frameworks ni dependencias.
 
-Su objetivo es presentar mi perfil, mi ruta de aprendizaje, mi formación en AWS, mis tecnologías y mis proyectos destacados.
+Abre en inglés y tiene un botón para verlo en español. Su objetivo es presentar mi perfil, mi ruta de aprendizaje, mi formación en AWS, mis tecnologías y mis proyectos destacados.
 
 ## Diseño
 
@@ -20,6 +20,7 @@ Su objetivo es presentar mi perfil, mi ruta de aprendizaje, mi formación en AWS
 - Animaciones al hacer scroll: títulos que suben letra por letra, texto que se ilumina al bajar, línea de proceso que se llena y parallax.
 - Interacciones: tarjetas con inclinación 3D y luz que sigue al puntero, botones magnéticos, cursor personalizado y filtros en la sección de herramientas.
 - Al elegir una sección en el menú, su título hace una ola y el panel se ilumina.
+- Bilingüe: abre en inglés y un botón EN/ES en la barra de navegación pasa todo a español y de vuelta; la elección se recuerda en el navegador.
 - Diseño responsive, menú móvil a pantalla completa y compatible con `prefers-reduced-motion`.
 - Tipografías: Anton, Inter, Instrument Serif, JetBrains Mono y Mrs Saint Delafield (Google Fonts). Iconos de Devicon en un sprite SVG propio (`assets/icons.svg`) con solo los que usa el sitio.
 
@@ -71,6 +72,7 @@ portafolio-web-samuel/
 │   ├── components.css    # loader, cursor, navegación, botones y paneles
 │   └── sections.css      # hero y secciones
 ├── js/
+│   ├── i18n.js           # textos en inglés y español y botón EN/ES
 │   ├── main.js           # arranque del sitio
 │   ├── loader.js         # loader SL
 │   ├── motion.js         # animaciones de scroll, navegación e interacción
@@ -84,9 +86,12 @@ portafolio-web-samuel/
     │   ├── samuel-sobre-mi.webp
     │   └── og-image.jpg
     └── docs/
-        ├── Samuel_Rodolfo_Diaz_Licht_CV.pdf
         ├── AWS_Cloud_Practitioner_Essentials_ESP_LATAM.pdf
-        └── Aspectos_basico_del_analisis_en_AWS_Parte_1.pdf
+        ├── AWS_Compute_Services_Overview.pdf
+        ├── AWS_Fundamentals_of_Analytics_Parte_2.pdf
+        ├── AWS_Glue_Getting_Started.pdf
+        ├── Aspectos_basico_del_analisis_en_AWS_Parte_1.pdf
+        └── Samuel_Rodolfo_Diaz_Licht_CV.pdf
 ```
 
 ## Cómo ejecutar el proyecto
@@ -130,6 +135,7 @@ o abrir la carpeta en VS Code y usar la extensión Live Server.
 - Se mejoró el rendimiento: los iconos pasaron de una fuente de 1,2 MB a un sprite SVG de 27 KB, la escena 3D usa la versión minificada de three.js y carga después de la página, el loader y las animaciones son más rápidos y el scroll hace menos trabajo por cuadro.
 - Se cambió la sección de certificaciones por un bloque "Formación en AWS" con los cinco cursos completados y el enlace a cada constancia.
 - Se agregó NOVA, mi asistente de escritorio con IA local, como proyecto destacado al inicio de la sección de proyectos.
+- El portafolio quedó bilingüe: abre en inglés y un botón lo pasa a español. Se actualizó la presentación, el estado pasó a "disponible para trabajar", se agregó el área de apps de escritorio y la sección de herramientas pasó de 18 a 35 tecnologías usadas en mis proyectos.
 
 ## Autor
 
